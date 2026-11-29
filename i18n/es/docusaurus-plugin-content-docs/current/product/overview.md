@@ -61,7 +61,7 @@ Estas capacidades todavía no están en producción:
 - **Reglas de cuenta:** agregar el otro tipo de cuenta desde Perfil.
 - **Más opciones de acceso:** recuperar la contraseña, la eliminación de la cuenta y las passkeys en Android, que la app ofrece pero que están pendientes de verificación en un teléfono.
 - **Notificaciones:** un envío repetido que sale una sola vez y avisos sobre las reservas.
-- **El piloto del marketplace:** perfiles de Gelper, el directorio, las direcciones de los clientes, la búsqueda asistida, estadísticas para los Gelpers y, más adelante, las reservas.
+- **El marketplace:** perfiles de Gelper, el directorio, las direcciones de los clientes, la búsqueda asistida, las reservas, la revelación del contacto, el cierre con QR, las calificaciones y estadísticas para los Gelpers. Está construido y funciona en el entorno de test, y está apagado en producción hasta que se cumpla la compuerta de lanzamiento. Ver [Visión general del marketplace](../marketplace/overview.md).
 - **La analítica de uso** de la app con Google Analytics y Microsoft Clarity, que solo se enciende con el permiso de la persona. Otros datos técnicos y de funcionamiento se tratan sin ese permiso, como explica la [política de privacidad](https://gelpy.app/privacidad/).
 
 ## En esta sección
@@ -70,7 +70,7 @@ Estas capacidades todavía no están en producción:
 - [Notificaciones](./notifications.md)
 - [Consola de administración](./console.md)
 - [Libro de Reclamaciones](./complaints-book.md)
-- [Piloto del marketplace (previsto)](./marketplace-pilot.md)
+- [Marketplace (en test)](./marketplace-pilot.md)
 
 ## Páginas relacionadas
 

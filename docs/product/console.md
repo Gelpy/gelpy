@@ -47,10 +47,9 @@ flowchart TD
 
 Each person sees only the modules and the actions that their roles allow; a module without the permission says so. Each send and each change records who made it, and no log or audit record holds an email.
 
-## Planned
+## Marketplace modules
 
-- **Pilot invitations**, for the people invited to the marketplace pilot. See [Marketplace pilot](./marketplace-pilot.md).
-- **Registering a claim that arrives by email** in the complaints book.
+The team's marketplace modules also work in the console, behind their permissions: the review of ratings and comments, the review of work photos, the marketplace panel and its measurement, sign-up invitations with a plan, and registering a claim that arrived by email in the complaints book. The marketplace itself is off in production. See [Marketplace overview](../marketplace/overview.md).
 
 ## Related pages
 

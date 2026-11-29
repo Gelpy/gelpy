@@ -13,6 +13,7 @@ Este sitio reúne la documentación pública de ingeniería de Gelpy. Cubre lo q
 ## Empieza aquí
 
 - [Qué funciona en producción](./product/overview.md): lo que funciona hoy en el entorno de producción, y lo que está previsto.
+- [Visión general del marketplace](./marketplace/overview.md): el marketplace de la Fase 2, sus módulos, permisos y compuerta de lanzamiento. Funciona en test y está apagado en producción.
 - [Visión general de la arquitectura](./architecture/overview.md): componentes, plataforma, entornos y flujo de release.
 - [Flujo de datos](./architecture/data-flow.md): cómo se mueven las peticiones y los datos en el sistema.
 - [Base de la app](./architecture/app-shell.md): navegación, onboarding, idiomas y temas de la app.
