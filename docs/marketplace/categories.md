@@ -59,7 +59,7 @@ sequenceDiagram
 
 ### Assisted search
 
-- The API sends the client's text and the active catalog to Anthropic's Claude Haiku 5.5. The text has at most 200 characters, with emails and runs of 7 or more digits removed. Nothing that identifies the person is sent, and no district.
+- The API sends the client's text and the active catalog to Anthropic's Claude Haiku 5.5. The text has at most 200 characters, with emails and runs of 7 or more digits removed. No account data is sent with it (no name, email, or id) and no district. The rest of the text goes as the client typed it, so a name written in the search reaches the model.
 - The model must answer one active category code or "no match", and the API checks the answer against the catalog.
 - The text is never stored or logged.
 - A first-party record keeps who searched, the district, the suggested category, the result (matched, no match, or error), and the time.

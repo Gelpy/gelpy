@@ -59,7 +59,7 @@ sequenceDiagram
 
 ### Búsqueda asistida
 
-- La API envía el texto del cliente y el catálogo activo a Claude Haiku 5.5 de Anthropic. El texto tiene como máximo 200 caracteres, sin correos ni secuencias de 7 o más dígitos. No se envía nada que identifique a la persona, ni el distrito.
+- La API envía el texto del cliente y el catálogo activo a Claude Haiku 5.5 de Anthropic. El texto tiene como máximo 200 caracteres, sin correos ni secuencias de 7 o más dígitos. No se envía ningún dato de la cuenta (ni nombre, ni correo, ni id) ni el distrito. El resto del texto va tal como lo escribió el cliente, así que un nombre escrito en la búsqueda llega al modelo.
 - El modelo debe responder un código de categoría activa o "sin coincidencia", y la API comprueba la respuesta contra el catálogo.
 - El texto nunca se guarda ni va a los logs.
 - Un registro propio guarda quién buscó, el distrito, la categoría sugerida, el resultado (coincidencia, sin coincidencia o error) y la hora.

@@ -34,7 +34,7 @@ Payment is outside Gelpy: the client pays the Gelper directly.
 - **The contact.** Each party sees the other's phone and email only after the Gelper confirms the Gelp.
 - **Ratings.** Stars and comments appear only after real Gelps close. A comment shows only after the team's review, and it is never withheld for being negative. Profiles show «Nuevo» until the first review.
 - **Addresses.** A Gelpie's addresses are never public. On Android, the phone can confirm an address with its location; Gelpy keeps only the date, never the location.
-- **Assisted search.** The app sends only the text of the search, and Gelpy removes emails and long numbers from it. An AI service (Anthropic) suggests a trade from the active catalog. Gelpy does not send it the name, the email, or any account data, and does not store the text.
+- **Assisted search.** The app sends only the text of the search, and Gelpy removes emails and long numbers from it. An AI service (Anthropic) suggests a trade from the active catalog. Gelpy does not send it the name, the email, or any account data, and does not store the text. The rest of the text goes as typed.
 - **Statistics.** A Gelper sees counts only, never who viewed the profile.
 
 ## For developers
