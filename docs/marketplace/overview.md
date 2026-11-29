@@ -60,12 +60,12 @@ The API reads `MARKETPLACE_MODE`, with three values. Any other value means `off`
 
 | Value | Who reaches the marketplace |
 |-------|-----------------------------|
-| `off` | Nobody. Every user-facing marketplace route answers 404, and `/me` carries `features.marketplace: false`, so the app shows a coming-soon screen |
+| `off` | Nobody. Every user-facing marketplace route answers 404, and `/api/v1/me` carries `features.marketplace: false`, so the app shows a coming-soon screen |
 | `invited` | Only users with an active invitation. A revoked invitation closes access on the next request |
 | `on` | Every signed-in user |
 
 - The test environment runs `on`. Production runs `off` until the launch gate is met; then the owner approves `invited` in writing.
-- The app reads `GET /me` once at start, so Inicio knows the marketplace state before it draws.
+- The app reads `GET /api/v1/me` once at start, so Inicio knows the marketplace state before it draws.
 - Public routes without a session (the root categories, the Gelper list, and a profile by alias) show no contact and are rate-limited. They work while the mode is not `off`. A Lite profile asks the visitor to sign in. Cards show «Pro» or «Lite» badges, and the badge does not change the order.
 
 ## The launch gate

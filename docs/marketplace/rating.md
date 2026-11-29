@@ -34,8 +34,8 @@ Built and running in the test environment, not yet released. In production the m
 | Route | What it does |
 |-------|--------------|
 | `POST /api/v1/bookings/:id/rating` | Rates the other party. A second rating answers 409, and so does a Gelp that is not closed |
-| `GET /me/ratings/summary` | The person's own average |
-| `GET /gelpers/:id` | The Gelper's profile, with the rating and the published comments |
+| `GET /api/v1/me/ratings/summary` | The person's own average |
+| `GET /api/v1/gelpers/:id` | The Gelper's profile, with the rating and the published comments |
 
 ### Review in the console
 

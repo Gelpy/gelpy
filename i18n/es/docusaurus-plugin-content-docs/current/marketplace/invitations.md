@@ -35,7 +35,7 @@ El módulo de la consola funciona en producción detrás de sus permisos. Acepta
 ### Invitaciones de registro
 
 - Viven en `signup_invitations`, y la consola necesita `signup_invites:*`. Asignar Pro también necesita `plans:assign`.
-- Rutas: `/admin/signup-invitations`, `POST /auth/invitations/check` y `POST /me/invitations/accept`.
+- Rutas: `/api/v1/admin/signup-invitations`, `POST /api/v1/auth/invitations/check` y `POST /api/v1/me/invitations/accept`.
 - Aceptar responde `accepted`, `already_has`, `expired`, `revoked` o `wrong_account`, sin revelar el correo invitado.
 - Aceptar inicia el plan y el acceso al marketplace en una sola transacción. Los planes no se acumulan.
 
@@ -44,7 +44,7 @@ El módulo de la consola funciona en producción detrás de sus permisos. Acepta
 - El plan vive en el perfil: `lite`, `pro` o `max`, con el tipo, los meses y el final.
 - Un plan pasado su final se lee como Lite al leerlo; ningún proceso lo baja.
 - El Pro pagado espera detrás de un interruptor, `pro_payments_open`, que por ahora es false.
-- `/me` lleva el plan, su final y lo que está activo.
+- `/api/v1/me` lleva el plan, su final y lo que está activo.
 
 ### Invitaciones de acceso
 

@@ -59,9 +59,9 @@ Perfil is a list of rows, each opening a screen.
 | Route | What it does |
 |-------|--------------|
 | `GET` and `PUT /api/v1/me/gelper-profile` | Reads the profile, saves it step by step, and lists the missing steps |
-| `PUT /me/gelper-profile/availability` | Saves the weekly hours |
+| `PUT /api/v1/me/gelper-profile/availability` | Saves the weekly hours |
 | `GET /api/v1/catalog/categories`, `GET /api/v1/catalog/districts` | The catalog and the districts |
-| `PATCH /me`, `PUT /api/v1/me/name` | The account and the name |
+| `PATCH /api/v1/me`, `PUT /api/v1/me/name` | The account and the name |
 | `POST /api/v1/me/identities/google` | Links Google |
 | `DELETE /api/v1/me/gelper-profile/google-photo` | Revokes the Google photo |
 

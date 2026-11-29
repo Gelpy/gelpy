@@ -23,7 +23,7 @@ The console modules work in production behind their permissions. The marketplace
 |-------|------------|--------------|
 | `GET /api/v1/admin/pilot/metrics` | `pilot:read` | Per origin and week: the bookings, the confirmations, the median response time, and the QR closings against the confirmed Gelps |
 | `PUT /api/v1/admin/bookings/:id/origin` | `pilot:update` | Marks a Gelp as induced or organic |
-| `GET /admin/marketplace/dashboard` | `pilot:read` | The marketplace panel |
+| `GET /api/v1/admin/marketplace/dashboard` | `pilot:read` | The marketplace panel |
 
 ## What is recorded
 

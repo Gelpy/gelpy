@@ -59,9 +59,9 @@ Perfil es una lista de filas, y cada una abre una pantalla.
 | Ruta | Qué hace |
 |------|----------|
 | `GET` y `PUT /api/v1/me/gelper-profile` | Lee el perfil, lo guarda paso a paso y lista los pasos que faltan |
-| `PUT /me/gelper-profile/availability` | Guarda el horario semanal |
+| `PUT /api/v1/me/gelper-profile/availability` | Guarda el horario semanal |
 | `GET /api/v1/catalog/categories`, `GET /api/v1/catalog/districts` | El catálogo y los distritos |
-| `PATCH /me`, `PUT /api/v1/me/name` | La cuenta y el nombre |
+| `PATCH /api/v1/me`, `PUT /api/v1/me/name` | La cuenta y el nombre |
 | `POST /api/v1/me/identities/google` | Vincula Google |
 | `DELETE /api/v1/me/gelper-profile/google-photo` | Revoca la foto de Google |
 

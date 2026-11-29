@@ -35,7 +35,7 @@ The console module works in production behind its permissions. Accepting an invi
 ### Sign-up invitations
 
 - They live in `signup_invitations`, and the console needs `signup_invites:*`. Assigning Pro also needs `plans:assign`.
-- Routes: `/admin/signup-invitations`, `POST /auth/invitations/check`, and `POST /me/invitations/accept`.
+- Routes: `/api/v1/admin/signup-invitations`, `POST /api/v1/auth/invitations/check`, and `POST /api/v1/me/invitations/accept`.
 - Accepting answers `accepted`, `already_has`, `expired`, `revoked`, or `wrong_account`, without revealing the invited email.
 - Accepting starts the plan and the marketplace access in one transaction. Plans do not stack.
 
@@ -44,7 +44,7 @@ The console module works in production behind its permissions. Accepting an invi
 - The plan lives on the profile: `lite`, `pro`, or `max`, with the type, the months, and the end.
 - A plan past its end reads as Lite when it is read; no process lowers it.
 - Paid Pro waits behind a switch, `pro_payments_open`, which is false for now.
-- `/me` carries the plan, its end, and what is active.
+- `/api/v1/me` carries the plan, its end, and what is active.
 
 ### Access invitations
 

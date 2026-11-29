@@ -60,12 +60,12 @@ La API lee `MARKETPLACE_MODE`, con tres valores. Cualquier otro valor significa 
 
 | Valor | Quién llega al marketplace |
 |-------|----------------------------|
-| `off` | Nadie. Cada ruta del marketplace para usuarios responde 404, y `/me` lleva `features.marketplace: false`, así que la app muestra una pantalla que anuncia que llega pronto |
+| `off` | Nadie. Cada ruta del marketplace para usuarios responde 404, y `/api/v1/me` lleva `features.marketplace: false`, así que la app muestra una pantalla que anuncia que llega pronto |
 | `invited` | Solo los usuarios con una invitación activa. Una invitación revocada cierra el acceso en la siguiente petición |
 | `on` | Todo usuario con sesión |
 
 - El entorno de test corre `on`. Producción corre `off` hasta que se cumpla la compuerta de lanzamiento; entonces el dueño aprueba `invited` por escrito.
-- La app lee `GET /me` una vez al iniciar, así Inicio conoce el estado del marketplace antes de dibujarse.
+- La app lee `GET /api/v1/me` una vez al iniciar, así Inicio conoce el estado del marketplace antes de dibujarse.
 - Las rutas públicas sin sesión (las categorías raíz, la lista de Gelpers y un perfil por alias) no muestran contacto y tienen límite de peticiones. Funcionan mientras el modo no sea `off`. Un perfil Lite le pide al visitante que inicie sesión. Las tarjetas muestran las insignias «Pro» o «Lite», y la insignia no cambia el orden.
 
 ## La compuerta de lanzamiento

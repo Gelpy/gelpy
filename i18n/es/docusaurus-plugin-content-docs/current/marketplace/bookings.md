@@ -55,7 +55,7 @@ stateDiagram-v2
 |------|----------|
 | `POST /api/v1/bookings` | Crea una reserva. Necesita una cabecera `Idempotency-Key`: la misma clave devuelve la misma reserva, y CORS permite la cabecera. Una nota que falta responde 400 `BOOKING_NOTE_REQUIRED` |
 | `GET /api/v1/bookings` | Lista las reservas, filtradas por `status`, `party` y `when` |
-| `GET /gelpers/:id/slots` | Los horarios libres del Gelper |
+| `GET /api/v1/gelpers/:id/slots` | Los horarios libres del Gelper |
 | Confirmar, rechazar y cancelar | Las acciones sobre una reserva |
 
 ### Qué ve cada parte
@@ -70,7 +70,7 @@ stateDiagram-v2
 
 - El tipo de push `booking.updates` es transaccional, aparte del promocional `gelpy.news`. Está encendido por defecto y la persona puede apagarlo. Su texto nunca lleva una dirección, un teléfono, un correo ni la nota.
 - Los correos llevan el texto aprobado, el día y un botón a una ruta fija de la app, sin datos personales ni ids en el enlace.
-- La campana: `GET /me/notifications`, `GET /me/notifications/unread-count` y `POST /me/notifications/read`. Los avisos no guardan texto libre ni datos personales.
+- La campana: `GET /api/v1/me/notifications`, `GET /api/v1/me/notifications/unread-count` y `POST /api/v1/me/notifications/read`. Los avisos no guardan texto libre ni datos personales.
 
 ## Aún no está
 

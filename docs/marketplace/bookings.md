@@ -55,7 +55,7 @@ stateDiagram-v2
 |-------|--------------|
 | `POST /api/v1/bookings` | Creates a booking. It needs an `Idempotency-Key` header: the same key returns the same booking, and CORS allows the header. A missing note answers 400 `BOOKING_NOTE_REQUIRED` |
 | `GET /api/v1/bookings` | Lists bookings, filtered by `status`, `party`, and `when` |
-| `GET /gelpers/:id/slots` | The Gelper's free times |
+| `GET /api/v1/gelpers/:id/slots` | The Gelper's free times |
 | Confirm, reject, and cancel | The actions on a booking |
 
 ### What each party sees
@@ -70,7 +70,7 @@ stateDiagram-v2
 
 - Push type `booking.updates` is transactional, apart from the promotional `gelpy.news`. It is on by default and the person can switch it off. Its text never carries an address, a phone, an email, or the note.
 - Emails carry the approved text, the day, and a button to a fixed app route, with no personal data or id in the link.
-- The bell: `GET /me/notifications`, `GET /me/notifications/unread-count`, and `POST /me/notifications/read`. The notices hold no free text or personal data.
+- The bell: `GET /api/v1/me/notifications`, `GET /api/v1/me/notifications/unread-count`, and `POST /api/v1/me/notifications/read`. The notices hold no free text or personal data.
 
 ## Not there yet
 

@@ -67,9 +67,9 @@ Cuando un plan termina por encima de su cuota, las fotos que sobran se ocultan p
 - Las fotos y los títulos nuevos entran a «Fotos de trabajos» en la consola, y se revisan dentro de 2 días hábiles.
 - Un miembro del equipo quita una foto o su título con uno de trece motivos cerrados, y al Gelper se le avisa en la campana.
 - Cualquier persona puede reportar una foto o un título, con o sin sesión:
-  - `GET /public/work-photo-report-reasons`
-  - `POST /public/gelpers/:alias/work-photos/:photoId/report`
-  - El equipo cierra un reporte con `POST /admin/work-photos/:id/report/close`.
+  - `GET /api/v1/public/work-photo-report-reasons`
+  - `POST /api/v1/public/gelpers/:alias/work-photos/:photoId/report`
+  - El equipo cierra un reporte con `POST /api/v1/admin/work-photos/:id/report/close`.
 - Un reporte no oculta nada por sí solo; lleva la foto al frente de la cola de revisión.
 - La API corre la purga de fotos y vacía la cola de objetos por borrar en plazos fijos. Un objeto que falla no bloquea la cola.
 

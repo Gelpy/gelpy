@@ -34,8 +34,8 @@ Construido y funcionando en el entorno de test, aún no lanzado. En producción 
 | Ruta | Qué hace |
 |------|----------|
 | `POST /api/v1/bookings/:id/rating` | Califica a la otra parte. Una segunda calificación responde 409, y también un Gelp que no está cerrado |
-| `GET /me/ratings/summary` | El promedio propio de la persona |
-| `GET /gelpers/:id` | El perfil del Gelper, con la calificación y los comentarios publicados |
+| `GET /api/v1/me/ratings/summary` | El promedio propio de la persona |
+| `GET /api/v1/gelpers/:id` | El perfil del Gelper, con la calificación y los comentarios publicados |
 
 ### Revisión en la consola
 

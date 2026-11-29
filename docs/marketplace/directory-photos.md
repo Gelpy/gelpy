@@ -67,9 +67,9 @@ When a plan ends over its quota, the extra photos are hidden for 30 days and the
 - New photos and titles enter «Fotos de trabajos» in the console, and are reviewed within 2 business days.
 - A team member removes a photo or its title with one of thirteen closed reasons, and the Gelper is told in the bell.
 - Anyone can report a photo or a title, with or without a session:
-  - `GET /public/work-photo-report-reasons`
-  - `POST /public/gelpers/:alias/work-photos/:photoId/report`
-  - The team closes a report with `POST /admin/work-photos/:id/report/close`.
+  - `GET /api/v1/public/work-photo-report-reasons`
+  - `POST /api/v1/public/gelpers/:alias/work-photos/:photoId/report`
+  - The team closes a report with `POST /api/v1/admin/work-photos/:id/report/close`.
 - A report hides nothing by itself; it moves the photo to the front of the review queue.
 - The API runs the photo purge and drains the queue of objects to delete on fixed terms. A failing object does not block the queue.
 

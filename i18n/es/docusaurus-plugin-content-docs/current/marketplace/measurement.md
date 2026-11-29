@@ -23,7 +23,7 @@ Los módulos de la consola funcionan en producción detrás de sus permisos. El 
 |------|---------|----------|
 | `GET /api/v1/admin/pilot/metrics` | `pilot:read` | Por origen y semana: las reservas, las confirmaciones, la mediana del tiempo de respuesta y los cierres con QR frente a los Gelps confirmados |
 | `PUT /api/v1/admin/bookings/:id/origin` | `pilot:update` | Marca un Gelp como inducido u orgánico |
-| `GET /admin/marketplace/dashboard` | `pilot:read` | El panel del marketplace |
+| `GET /api/v1/admin/marketplace/dashboard` | `pilot:read` | El panel del marketplace |
 
 ## Qué se registra
 
