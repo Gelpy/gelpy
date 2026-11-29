@@ -13,6 +13,7 @@ This site holds Gelpy's public engineering documentation. It covers what works i
 ## Start here
 
 - [What works in production](./product/overview.md): what works in the production environment today, and what is planned.
+- [Marketplace overview](./marketplace/overview.md): the Phase 2 marketplace, its modules, permissions, and launch gate. It runs in test and is off in production.
 - [Architecture overview](./architecture/overview.md): components, platform, environments, and release flow.
 - [Data flow](./architecture/data-flow.md): how requests and data move through the system.
 - [App shell](./architecture/app-shell.md): navigation, onboarding, languages, and themes in the app.

@@ -47,10 +47,9 @@ flowchart TD
 
 Cada persona ve solo los módulos y las acciones que sus roles permiten; un módulo sin el permiso lo dice. Cada envío y cada cambio registra quién lo hizo, y ningún log ni registro de auditoría guarda un correo.
 
-## Previsto
+## Módulos del marketplace
 
-- **Invitaciones al piloto**, para las personas invitadas al piloto del marketplace. Ver [Piloto del marketplace](./marketplace-pilot.md).
-- **Registrar un reclamo que llega por correo** en el Libro de Reclamaciones.
+Los módulos del marketplace para el equipo también funcionan en la consola, detrás de sus permisos: la revisión de calificaciones y comentarios, la revisión de las fotos de trabajos, el panel del marketplace y su medición, las invitaciones de registro con un plan, y el registro en el Libro de Reclamaciones de un reclamo que llegó por correo. El marketplace en sí está apagado en producción. Ver [Visión general del marketplace](../marketplace/overview.md).
 
 ## Páginas relacionadas
 

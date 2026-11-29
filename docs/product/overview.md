@@ -61,7 +61,7 @@ These capabilities are not in production yet:
 - **Account rules:** adding the other account type from Perfil.
 - **More sign-in options:** password recovery, account deletion, and passkeys on Android, which the app offers but which are pending verification on a phone.
 - **Notifications:** a repeated send that goes out only once, and notices about bookings.
-- **The marketplace pilot:** Gelper profiles, the directory, client addresses, assisted search, statistics for Gelpers, and later, booking.
+- **The marketplace:** Gelper profiles, the directory, client addresses, assisted search, bookings, the contact reveal, the QR closing, ratings, and statistics for Gelpers. It is built and running in the test environment, and off in production until the launch gate is met. See [Marketplace overview](../marketplace/overview.md).
 - **Usage analytics** of the app with Google Analytics and Microsoft Clarity, which turn on only with the person's permission. Other technical and operating data are handled without that permission, as the [privacy policy](https://gelpy.app/en/privacy/) explains.
 
 ## In this section
@@ -70,7 +70,7 @@ These capabilities are not in production yet:
 - [Notifications](./notifications.md)
 - [Admin console](./console.md)
 - [Complaints book](./complaints-book.md)
-- [Marketplace pilot (planned)](./marketplace-pilot.md)
+- [Marketplace (in test)](./marketplace-pilot.md)
 
 ## Related pages
 
