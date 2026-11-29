@@ -71,7 +71,7 @@ sequenceDiagram
 - `POST /api/v1/claims` takes no session and accepts the website origins only.
 - A missing field or acceptance answers 400 `VALIDATION_FAILED`. A missing, invalid, expired, reused, or mismatched Turnstile token answers 400 `CAPTCHA_FAILED`.
 - The receipt carries the number, the date, the time, and the data sent. The due date is 15 business days later, skipping weekends and Peru's holidays from a list in the code for 2026 and 2027.
-- The same body within 10 minutes answers 201 with the first receipt, and sends no second copy.
+- The Turnstile check runs first, then the duplicate check. The same body within 10 minutes, with a fresh valid token, answers 201 with the first receipt and sends no second copy. A retry that resends a token already used answers 400 `CAPTCHA_FAILED` and stores nothing, so a retry needs a new token.
 - After 3 copies to one email in 24 hours, the claim is still filed and only the copy is withheld (`copySent: false`). Approved texts exist for a withheld copy and for too many claims from one network.
 - The retries of the copy run from a queue on the server, and the console shows «copia no entregada».
 

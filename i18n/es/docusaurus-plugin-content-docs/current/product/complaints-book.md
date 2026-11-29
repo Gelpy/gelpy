@@ -71,7 +71,7 @@ sequenceDiagram
 - `POST /api/v1/claims` no pide sesión y solo acepta los orígenes del sitio web.
 - Un campo o una aceptación que falta responde 400 `VALIDATION_FAILED`. Un token de Turnstile que falta, inválido, vencido, reusado o que no corresponde responde 400 `CAPTCHA_FAILED`.
 - La constancia lleva el número, la fecha, la hora y los datos enviados. La fecha límite es 15 días hábiles después, sin contar fines de semana ni los feriados del Perú de una lista en el código para 2026 y 2027.
-- El mismo cuerpo dentro de 10 minutos responde 201 con la primera constancia y no envía una segunda copia.
+- Primero corre la verificación de Turnstile y luego la de duplicados. El mismo cuerpo dentro de 10 minutos, con un token nuevo y válido, responde 201 con la primera constancia y no envía una segunda copia. Un reintento que reenvía un token ya usado responde 400 `CAPTCHA_FAILED` y no guarda nada, así que un reintento necesita un token nuevo.
 - Después de 3 copias a un mismo correo en 24 horas, el reclamo igual se registra y solo se retiene la copia (`copySent: false`). Hay textos aprobados para una copia retenida y para demasiados reclamos desde una misma red.
 - Los reintentos de la copia corren desde una cola en el servidor, y la consola muestra «copia no entregada».
 
