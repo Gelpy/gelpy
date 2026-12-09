@@ -77,7 +77,7 @@ The AI reviews the text only. It never changes the stars or the average, and the
 
 ### What the model receives
 
-Only the text of the comment, up to 280 characters, with its stars and whether a Gelpie or a Gelper wrote it. Never an id, a name, the booking, or a district. The model is an AI model from Anthropic, reached through the same relay as the [assisted search](./assisted-search.md). Its answer is one of a closed set of outputs and never repeats the text.
+Only the text of the comment, up to 280 characters, and whether a Gelpie or a Gelper wrote it. Never its stars, an id, a name, the booking, or a district. The model is an AI model from Anthropic, reached through the same relay as the [assisted search](./assisted-search.md). Its answer is one of a closed set of outputs and never repeats the text.
 
 ### The switch
 
