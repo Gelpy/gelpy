@@ -10,7 +10,7 @@ The app shell is the base of the Gelpy app. It holds navigation, first-launch on
 
 :::note Status
 
-The app shell runs in production on the web, since app release 0.2.0 (2026-11-03). On Android, it is in the production Android build since 2026-11-08. That build is installed as an APK; the app is not on Google Play.
+The app shell runs in production on the web, since app release 0.2.0 (2026-11-03). On Android, it is in production since 2026-11-08, and the app is on Google Play's internal testing track since 2026-12-07 (package `app.gelpy.android`). App 0.8.0 is in production since 2026-12-09, on Expo SDK 58.
 
 :::
 
@@ -18,12 +18,17 @@ The same app runs on Android and in the browser.
 
 ## Navigation
 
-The app has three main tabs, in this order:
+The main tabs depend on how the person uses Gelpy. A person who is both a Gelpie and a Gelper switches between the two modes with a selector.
+
+| Mode | Tabs, in order |
+|------|----------------|
+| Gelpie | Inicio, Explorar, Mis Gelps, Perfil |
+| Gelper | Inicio, Mis Gelps, Estadísticas, Perfil |
+
+While the marketplace mode is `off`, Inicio shows a "coming soon" view instead of the marketplace. See [Marketplace overview](../marketplace/overview.md).
 
 | Tab | Spanish label | Today |
 |-----|---------------|-------|
-| Home | Inicio | The starting screen. It shows a "coming soon" view. |
-| Tasks | Tareas | It shows a "coming soon" view. |
 | Profile | Perfil | Account (photo or a silhouette, name, email, a phone row, and Passkeys), the language and theme settings, Preferencias › Notificaciones on Android, and a footer with the app and API versions. |
 
 On Android and on phones, the tabs stay at the bottom of the screen. On the web, tablets (768 to 1023 px) use an 88 px side rail, and desktops (1024 px and wider) use a 240 px sidebar. On the web, each tab has its own address, so links and the browser's back button work.

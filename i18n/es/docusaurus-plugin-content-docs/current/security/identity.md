@@ -10,7 +10,7 @@ Esta página describe cómo las personas crean una cuenta e inician sesión en G
 
 :::note Estado
 
-La identidad está en producción desde el 2026-11-07 en la web: en la versión web de la app y en la consola de admins. El primer build de producción de Android salió el 2026-11-08. Se instala como APK; la app no está en Google Play. Desde el 2026-11-15, el registro es solo por invitación, y la consola tiene roles y permisos. Las pantallas nuevas de la app de ese día están en la web; Android las recibe con su próximo build. Cada sección indica dónde funciona hoy cada parte.
+La identidad está en producción desde el 2026-11-07 en la web: en la versión web de la app y en la consola de admins. El primer build de producción de Android salió el 2026-11-08, y la app está en la pista de prueba interna de Google Play desde el 2026-12-07. Desde el 2026-11-15, el registro es solo por invitación, y la consola tiene roles y permisos. La recuperación de contraseña salió con la versión 0.6.0 (2026-11-28) y la eliminación de la cuenta con la versión 0.7.0 (2026-12-07); ver [Eliminación de cuenta](../marketplace/account-deletion.md). El acceso de solo lectura para asistentes está desplegado y cerrado; ver [Conector de asistentes](./assistant-connector.md). Cada sección indica dónde funciona hoy cada parte.
 
 :::
 

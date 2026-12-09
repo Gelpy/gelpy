@@ -10,7 +10,7 @@ This page describes how people create an account and sign in to Gelpy, how admin
 
 :::note Status
 
-Identity is in production since 2026-11-07 on the web: in the web version of the app and in the admin console. The first production Android build shipped on 2026-11-08. It is installed as an APK; the app is not on Google Play. Since 2026-11-15, sign-up is by invitation only, and the console has roles and permissions. The app's new screens of that day are on the web; Android gets them with its next build. Each section below says where each part works today.
+Identity is in production since 2026-11-07 on the web: in the web version of the app and in the admin console. The first production Android build shipped on 2026-11-08, and the app is on Google Play's internal testing track since 2026-12-07. Since 2026-11-15, sign-up is by invitation only, and the console has roles and permissions. Password recovery shipped with release 0.6.0 (2026-11-28) and account deletion with release 0.7.0 (2026-12-07); see [Account deletion](../marketplace/account-deletion.md). The read-only access for assistants is deployed and closed; see [Assistant connector](./assistant-connector.md). Each section below says where each part works today.
 
 :::
 

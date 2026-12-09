@@ -6,7 +6,7 @@ description: Vista de alto nivel del sistema Gelpy, sus componentes y cómo se c
 
 # Visión general de la arquitectura
 
-Gelpy se está construyendo para conectar a profesionales de servicios generales con personas que necesitan ayuda, con seguridad y confianza. La Fase 1 construye la base de la aplicación: cuentas, inicio de sesión, navegación y notificaciones. El trabajo de la Fase 2, el piloto controlado del marketplace, empezó el 2026-11-08; en producción queda apagada detrás de la puerta de invitación del piloto.
+Gelpy se está construyendo para conectar a profesionales de servicios generales con personas que necesitan ayuda, con seguridad y confianza. La Fase 1 construye la base de la aplicación: cuentas, inicio de sesión, navegación y notificaciones. La Fase 2, el piloto controlado del marketplace, empezó el 2026-11-08; su marketplace está en producción y encendido desde el 2026-12-08, solo para cuentas invitadas.
 
 :::note Estado
 
@@ -15,7 +15,11 @@ Gelpy está en prelanzamiento y no tiene clientes. «En producción» significa 
 - la base de la app en la web, desde el 2026-11-03;
 - las cuentas y el inicio de sesión, desde el 2026-11-07;
 - el primer build de producción para Android, las notificaciones push, la consola de administración y las páginas legales del sitio web, desde el 2026-11-08;
-- el Libro de Reclamaciones, el registro por invitación y los módulos nuevos de la consola de administración, desde el 2026-11-15. Los cambios de la app de ese día están en la web, y llegan a Android con su próximo build.
+- el Libro de Reclamaciones, el registro por invitación y los módulos nuevos de la consola de administración, desde el 2026-11-15;
+- el marketplace y sus módulos de la consola, desde la versión 0.6.0 (2026-11-28), encendido desde el 2026-12-08;
+- la eliminación de la cuenta de punta a punta, y la app de Android en la pista de prueba interna de Google Play, desde la versión 0.7.0 (2026-12-07 y 2026-12-08);
+- el interruptor del marketplace en la consola, desde la versión 0.8.0 (2026-12-08);
+- el conector de asistentes, cerrado para toda cuenta, desde la versión 0.9.0 (2026-12-09).
 
 Una capacidad se documenta como disponible solo cuando llega a producción; lo demás figura como previsto. Ver [Qué está en producción](../product/overview.md).
 
@@ -29,6 +33,7 @@ Dos tipos de personas usarán Gelpy a través de tres superficies. Cada superfic
 flowchart LR
   user([Gelpie o Gelper])
   admin([Operador de Gelpy])
+  assistant([El asistente de la persona])
 
   subgraph clients[Superficies cliente]
     app[App Gelpy<br/>Android y web]
@@ -40,6 +45,8 @@ flowchart LR
     edge[Worker<br/>punto de entrada]
     api[API<br/>contenedor]
     assets[Assets estáticos]
+    mcp[Conector de asistentes<br/>Workers]
+    photos[(Almacenamiento privado de fotos)]
   end
 
   db[(PostgreSQL gestionado)]
@@ -56,6 +63,9 @@ flowchart LR
   app -.-> assets
   console -.-> assets
   edge --> api
+  assistant --> mcp
+  mcp --> edge
+  api --> photos
   api --> db
   app --> idp
   console --> idp
@@ -73,6 +83,7 @@ flowchart LR
 | API | Lógica de negocio, autenticación y acceso a datos | Node.js, Express, TypeScript, Zod, cliente de Prisma |
 | Base de datos | Fuente de verdad de los datos | PostgreSQL 17 gestionado, con migraciones SQL y un migrador pequeño en Node |
 | Sistema de diseño | Tokens y assets de marca | Un paquete versionado de tokens de diseño y assets SVG |
+| Conector de asistentes | Acceso delegado de solo lectura para el asistente de una persona: un Worker de autorización y un Worker del conector. Ver [Conector de asistentes](../security/assistant-connector.md) | Cloudflare Workers, TypeScript, OAuth 2.1, Model Context Protocol |
 | Docs de ingeniería | Este sitio | Docusaurus en Cloudflare Workers |
 
 ## Plataforma de ejecución
@@ -80,6 +91,8 @@ flowchart LR
 - **El Worker** recibe cada petición. Inicia el contenedor de la API cuando hace falta, reenvía la petición y lleva los correos, SMS y notificaciones push de la API a sus proveedores.
 - **La API** corre como contenedor en Cloudflare Containers. Valida cada entrada con un esquema, revisa el token y la sesión en las rutas protegidas y revisa el permiso de administrador en las rutas de la consola. Es el único componente que llega a la base de datos.
 - **La base de datos** es PostgreSQL gestionado. La API se conecta a ella a través del pooler de conexiones del proveedor (ADR-0016). Tiene dos roles: uno es dueño del esquema y solo lo usan las migraciones, y el rol de ejecución lee y escribe datos pero no puede cambiar el esquema.
+- **Las fotos** de los perfiles de Gelper, de las solicitudes y de las calificaciones viven en un almacenamiento de objetos privado en Cloudflare, al que solo llega el Worker de la API, sin acceso público. La app las sube a través de la API.
+- **Los Workers del conector de asistentes** nunca llegan a la base de datos. Llaman a la API por un vínculo privado entre Workers, y la API verifica cada petición delegada (ADR-0023).
 - La app, el sitio web y la consola de administración se sirven como assets estáticos desde Cloudflare.
 - No hay servidores administrados por el equipo.
 
@@ -110,7 +123,7 @@ Hay dos entornos: **test** y **producción**.
 | | Test | Producción |
 |---|---|---|
 | Rama | `staging` | `main` |
-| Android | El build interno de preview | El build de producción |
+| Android | El build interno de preview | El build de Google Play, en la pista de prueba interna |
 
 Cada entorno tiene sus propios Workers, base de datos, secretos, clientes OAuth y configuración de passkeys. Test nunca guarda datos personales de producción, y una credencial de test nunca es válida en producción.
 
@@ -121,9 +134,7 @@ flowchart LR
   branch[Rama] --> gate[npm run ci:local<br/>y su evidencia]
   gate --> pr[Pull request]
   pr --> build[Workers Builds<br/>build, escaneo de secretos, vista previa]
-  pr --> sonar[SonarCloud]
   build --> staging[Merge a staging]
-  sonar --> staging
   staging --> test[Deploy a test]
   test --> release[Pull request de release<br/>de staging a main]
   release --> prod[Deploy a producción<br/>GitHub Release y tag]
@@ -132,7 +143,8 @@ flowchart LR
 - El trabajo empieza en una rama y se fusiona en `staging` cuando pasan el gate local y las revisiones del pull request. `staging` se despliega en test.
 - Un pull request de release promueve `staging` a `main`, que se despliega en producción. Requiere la aprobación explícita del dueño.
 - Mientras los builds corren en Cloudflare Workers Builds, producción vuelve a construir el mismo árbol de código que se probó en `staging`.
-- **Modo MVP, hasta el 2026-11-30 (ADR-0018):** las pruebas corren solo en el gate local de cada repositorio, y su evidencia va en el pull request. Cloudflare Workers Builds construye, escanea secretos, publica la vista previa y despliega. Los workflows de GitHub quedan como respaldo manual.
+- **Modo MVP (ADR-0018):** las pruebas corren solo en el gate local de cada repositorio, y su evidencia va en el pull request. Cloudflare Workers Builds construye, escanea secretos, publica la vista previa y despliega. Los workflows de GitHub quedan como respaldo manual. Desde el 2026-12-06 el build nativo de Android vuelve a correr en GitHub Actions, mientras la web de la app y su actualización por aire siguen en Workers Builds.
+- SonarCloud está en pausa en todos los repositorios desde el 2026-11-19.
 - Los releases siguen Semantic Versioning. Cada deploy de producción crea un GitHub Release y un tag, con notas tomadas del changelog (ADR-0004).
 
 Los gates de cada componente están en la [Visión general de la calidad](../quality/overview.md).
@@ -158,7 +170,10 @@ Los gates de cada componente están en la [Visión general de la calidad](../qua
 | 0016 | La API se conecta a través del pooler del proveedor |
 | 0017 | Validar una vez, desplegar al fusionar, sin secretos de deploy en los pull requests |
 | 0018 | CI/CD en Cloudflare Workers Builds, y el modo MVP |
+| 0019 | Fase 2: un piloto controlado del marketplace |
 | 0020 | Medición desde el diseño, detrás del consentimiento |
+| 0022 | Headquarters: una oficina de producción para los eventos del equipo de agentes |
+| 0023 | Acceso delegado de solo lectura para asistentes de IA |
 
 ## Páginas relacionadas
 

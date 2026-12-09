@@ -10,7 +10,7 @@ Esta página describe el sitio web público en `gelpy.app`: cómo está construi
 
 :::note Estado
 
-El sitio web está en producción desde la versión 0.6.0 (2026-11-08). La versión 0.7.0, desde el 2026-11-15, agrega el Libro de Reclamaciones, la medición solo con consentimiento, las versiones publicadas de los textos legales y el archivo Digital Asset Links. La versión 0.7.1, desde el 2026-11-15, mantiene toda etiqueta de Google y Clarity fuera de las páginas del Libro de Reclamaciones. Producción se sirve con noindex: la indexación espera la aprobación del dueño, y no hay indexación durante el piloto. El sitio no tiene inicio de sesión. Su única llamada a la API del producto es el formulario del Libro de Reclamaciones.
+El sitio web está en producción desde la versión 0.6.0 (2026-11-08). La versión 0.7.0, desde el 2026-11-15, agrega el Libro de Reclamaciones, la medición solo con consentimiento, las versiones publicadas de los textos legales y el archivo Digital Asset Links. La versión 0.7.1, desde el 2026-11-15, mantiene toda etiqueta de Google y Clarity fuera de las páginas del Libro de Reclamaciones. La versión 0.9.0, desde el 2026-12-08, agrega la página de eliminación de cuenta y el paquete de Android en el archivo Digital Asset Links. La versión 0.10.0, desde el 2026-12-09, publica los textos legales fechados el 2026-12-08. Producción se sirve con noindex: la indexación espera la aprobación del dueño, y no hay indexación durante el piloto. El sitio no tiene inicio de sesión. Su única llamada a la API del producto es el formulario del Libro de Reclamaciones.
 
 :::
 
@@ -45,12 +45,13 @@ El stack lo fija una decisión de arquitectura (ADR-0013):
 | Cookies | `/cookies/` | `/en/cookies/` | Borrador |
 | Términos | `/terminos/` | `/en/terms/` | Borrador |
 | Libro de Reclamaciones | `/libro-de-reclamaciones/` | `/en/complaints-book/` | Sin cuenta; el formulario envía solo a la API de Gelpy de su propio entorno. Ver [Libro de Reclamaciones](../product/complaints-book.md) |
+| Eliminación de cuenta | `/borrar-cuenta/` | `/en/delete-account/` | Cómo eliminar una cuenta sin la app. Google Play enlaza a ella. Ver [Eliminación de cuenta](../marketplace/account-deletion.md) |
 | No encontrada | 404 localizado | 404 localizado | Un estado 404 real |
 
 El sitio también sirve, desde el 2026-11-15:
 
 - `/legal/versions.json`: la versión, la fecha y el hash SHA-256 de cada texto legal en cada idioma.
-- `/.well-known/assetlinks.json`: el archivo Digital Asset Links que necesitan las passkeys en Android. Las passkeys en Android siguen pendientes de verificación en un teléfono.
+- `/.well-known/assetlinks.json`: el archivo Digital Asset Links que necesitan las passkeys en Android. Desde la versión 0.9.0 lista el paquete de Android `app.gelpy.android`. Las passkeys en Android todavía esperan que la API acepte esa app.
 
 ## Estructura de la página
 
@@ -63,7 +64,9 @@ El sitio también sirve, desde el 2026-11-15:
 ## Páginas legales
 
 - Las páginas de privacidad, cookies y términos son borradores. Cada una muestra el aviso "Borrador en revisión / Draft under review", que dice que un abogado todavía no revisó el texto.
-- Desde el 2026-11-15, cada una es la versión 1.0.0, vigente desde el 15/11/2026. Hasta el lanzamiento, la versión sigue en 1.0.0 y solo cambia la fecha.
+- Cada una es la versión 1.0.0, fechada el 2026-12-08 desde el sitio 0.10.0. Hasta el lanzamiento, la versión sigue en 1.0.0 y solo cambia la fecha.
+- Los textos del 2026-12-08 agregan los asistentes conectados a la política de privacidad y a los términos, y la cookie de autorización de asistentes a la política de cookies. Ver [Qué funciona en producción](../product/overview.md).
+- La página sobre los asistentes sigue apagada hasta que abra el [conector de asistentes](../security/assistant-connector.md).
 - El build rechaza cualquier marcador entre corchetes, así que ningún texto sin terminar puede salir publicado.
 - Desde el 2026-11-08, registrarse en la app requiere aceptar los términos y la política de privacidad.
 - Las versiones publicadas y los hashes de los textos están en `/legal/versions.json`.

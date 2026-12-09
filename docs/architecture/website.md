@@ -10,7 +10,7 @@ This page describes the public website at `gelpy.app`: how it is built, which ro
 
 :::note Status
 
-The website is in production since version 0.6.0 (2026-11-08). Version 0.7.0, since 2026-11-15, adds the complaints book, measurement only with consent, the published versions of the legal texts, and the Digital Asset Links file. Version 0.7.1, since 2026-11-15, keeps every Google tag and Clarity off the complaints book pages. Production is served with noindex: indexing waits for the owner's approval, and there is no indexing during the pilot. The site has no login. Its only call to the product API is the complaints book form.
+The website is in production since version 0.6.0 (2026-11-08). Version 0.7.0, since 2026-11-15, adds the complaints book, measurement only with consent, the published versions of the legal texts, and the Digital Asset Links file. Version 0.7.1, since 2026-11-15, keeps every Google tag and Clarity off the complaints book pages. Version 0.9.0, since 2026-12-08, adds the account-deletion page and the Android package in the Digital Asset Links file. Version 0.10.0, since 2026-12-09, publishes the legal texts dated 2026-12-08. Production is served with noindex: indexing waits for the owner's approval, and there is no indexing during the pilot. The site has no login. Its only call to the product API is the complaints book form.
 
 :::
 
@@ -45,12 +45,13 @@ The stack is set by an architecture decision (ADR-0013):
 | Cookies | `/cookies/` | `/en/cookies/` | Draft |
 | Terms | `/terminos/` | `/en/terms/` | Draft |
 | Complaints book | `/libro-de-reclamaciones/` | `/en/complaints-book/` | No account; the form sends only to the Gelpy API of its own environment. See [Complaints book](../product/complaints-book.md) |
+| Account deletion | `/borrar-cuenta/` | `/en/delete-account/` | How to delete an account without the app. Google Play links to it. See [Account deletion](../marketplace/account-deletion.md) |
 | Not found | localized 404 | localized 404 | A real 404 status |
 
 The site also serves, since 2026-11-15:
 
 - `/legal/versions.json`: the version, the date, and the SHA-256 hash of each legal text in each language.
-- `/.well-known/assetlinks.json`: the Digital Asset Links file that passkeys on Android need. Passkeys on Android are still pending verification on a phone.
+- `/.well-known/assetlinks.json`: the Digital Asset Links file that passkeys on Android need. Since version 0.9.0 it lists the Android package `app.gelpy.android`. Passkeys on Android still wait for the API to accept that app.
 
 ## Shell
 
@@ -63,7 +64,9 @@ The site also serves, since 2026-11-15:
 ## Legal pages
 
 - The privacy, cookies, and terms pages are drafts. Each shows the notice "Borrador en revisión / Draft under review", which says that a lawyer has not reviewed the text yet.
-- Since 2026-11-15, each is version 1.0.0, effective 15/11/2026. Until the launch, the version stays 1.0.0 and only the date changes.
+- Each is version 1.0.0, dated 2026-12-08 since website 0.10.0. Until the launch, the version stays 1.0.0 and only the date changes.
+- The texts of 2026-12-08 add the connected assistants to the privacy policy and the terms, and the assistant authorization cookie to the cookie policy. See [What works in production](../product/overview.md).
+- The page about assistants stays off until the [assistant connector](../security/assistant-connector.md) opens.
 - The build refuses any bracketed placeholder, so no unfinished text can ship.
 - Since 2026-11-08, signing up in the app requires accepting the terms and the privacy policy.
 - The published versions and text hashes are in `/legal/versions.json`.

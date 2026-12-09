@@ -10,7 +10,7 @@ Esta página describe dos formas de entrar a Gelpy sin escribir una contraseña:
 
 :::note Estado
 
-Las passkeys están disponibles en la web desde el 2026-11-07. El desbloqueo con huella está en el build de producción de Android desde el 2026-11-08; ese build se instala como APK, y la app no está en Google Play. Las passkeys en Android están pendientes de verificación en un teléfono, y el vínculo más fuerte de la sesión que se describe abajo está previsto.
+Las passkeys están disponibles en la web desde el 2026-11-07. El desbloqueo con huella está en la app de producción de Android desde el 2026-11-08; la app está en la pista de prueba interna de Google Play desde el 2026-12-07. Las passkeys en Android todavía no funcionan en el build de Google Play: la API aún tiene que aceptar esa app, y el vínculo más fuerte de la sesión que se describe abajo está previsto.
 
 :::
 
