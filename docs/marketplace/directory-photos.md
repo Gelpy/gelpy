@@ -10,7 +10,7 @@ Explorar is where a client finds Gelpers, and the public profile is what the cli
 
 :::note Status
 
-Built and running in the test environment, not yet released. In production the marketplace is off. The review of work photos in the console works in production behind its permissions.
+In production. The marketplace code shipped with release 0.6.0 (2026-11-28), and the marketplace has been reachable since 2026-12-08, when the team set the marketplace mode to `on`. Gelpy is in pre-launch: sign-up is by invitation only. The review of work photos works in the console behind its permission.
 
 :::
 

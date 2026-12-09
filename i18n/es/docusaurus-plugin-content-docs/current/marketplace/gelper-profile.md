@@ -10,7 +10,7 @@ Un asistente corto arma el perfil público del Gelper. Un perfil está «complet
 
 :::note Estado
 
-Construido y funcionando en el entorno de test, aún no lanzado. En producción el marketplace está apagado.
+En producción. El código del marketplace salió con la versión 0.6.0 (2026-11-28), y el marketplace está abierto desde el 2026-12-08, cuando el equipo puso el modo del marketplace en `on`. Gelpy está en prelanzamiento: el registro es solo por invitación.
 
 :::
 

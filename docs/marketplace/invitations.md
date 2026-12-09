@@ -10,7 +10,7 @@ There is one invitation: the sign-up invitation, in the console under Acceso > I
 
 :::note Status
 
-The console module works in production behind its permissions. Accepting an invitation in the app is built and running in the test environment, not yet released.
+In production. The marketplace code shipped with release 0.6.0 (2026-11-28), and the marketplace has been reachable since 2026-12-08, when the team set the marketplace mode to `on`. Gelpy is in pre-launch: sign-up is by invitation only. The console module works behind its permissions.
 
 :::
 
@@ -48,11 +48,12 @@ The console module works in production behind its permissions. Accepting an invi
 
 ### Access invitations
 
-The older access invitations, `POST` and `DELETE /api/v1/admin/pilot/invitations` with the permission `pilot:invite`, are audited without the email.
+The older separate access invitations are gone: their console routes were removed, and the sign-up invitation now carries the marketplace access.
 
 ## Not there yet
 
-- Deleting the access-invitation rows when production opens to everyone.
+- Revoking a person's marketplace access from the console.
+- Deleting the older access-invitation rows.
 - Deleting sign-up invitation rows after 2 years.
 
 ## Related pages

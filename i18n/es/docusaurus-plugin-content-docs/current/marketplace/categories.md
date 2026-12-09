@@ -10,7 +10,7 @@ Los oficios son filas de la base de datos, en tres niveles: raíz, oficio y serv
 
 :::note Estado
 
-El catálogo funciona en la consola de administración en producción, detrás de sus permisos. Lo que ven los clientes está construido y funciona en el entorno de test, aún no lanzado.
+En producción. El código del marketplace salió con la versión 0.6.0 (2026-11-28), y el marketplace está abierto desde el 2026-12-08, cuando el equipo puso el modo del marketplace en `on`. Gelpy está en prelanzamiento: el registro es solo por invitación. El catálogo funciona en la consola de administración detrás de sus permisos.
 
 :::
 

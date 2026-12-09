@@ -10,7 +10,7 @@ Hay una sola invitación: la invitación de registro, en la consola en Acceso > 
 
 :::note Estado
 
-El módulo de la consola funciona en producción detrás de sus permisos. Aceptar una invitación en la app está construido y funciona en el entorno de test, aún no lanzado.
+En producción. El código del marketplace salió con la versión 0.6.0 (2026-11-28), y el marketplace está abierto desde el 2026-12-08, cuando el equipo puso el modo del marketplace en `on`. Gelpy está en prelanzamiento: el registro es solo por invitación. El módulo de la consola funciona detrás de sus permisos.
 
 :::
 
@@ -48,11 +48,12 @@ El módulo de la consola funciona en producción detrás de sus permisos. Acepta
 
 ### Invitaciones de acceso
 
-Las invitaciones de acceso anteriores, `POST` y `DELETE /api/v1/admin/pilot/invitations` con el permiso `pilot:invite`, se auditan sin el correo.
+Las invitaciones de acceso separadas de antes ya no existen: sus rutas de la consola se quitaron, y la invitación de registro lleva ahora el acceso al marketplace.
 
 ## Aún no está
 
-- Borrar las filas de invitaciones de acceso cuando producción abra para todos.
+- Revocar desde la consola el acceso de una persona al marketplace.
+- Borrar las filas de las invitaciones de acceso de antes.
 - Borrar las filas de invitaciones de registro después de 2 años.
 
 ## Páginas relacionadas

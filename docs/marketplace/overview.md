@@ -1,16 +1,16 @@
 ---
 sidebar_position: 1
 title: Marketplace overview
-description: How the Phase 2 marketplace fits together, its modules, its permissions, the marketplace mode, and the launch gate.
+description: How the Phase 2 marketplace fits together, its modules, its permissions, the marketplace mode, and what remains before the public launch.
 ---
 
 # Marketplace overview
 
-Phase 2 builds the marketplace: a Gelpie finds a Gelper near home, asks for a Gelp, meets the Gelper, closes the Gelp with a QR code, and both rate each other. This section is for developers: it shows how the modules fit together, who may do what, and what keeps the marketplace closed until the launch.
+Phase 2 is the marketplace: a Gelpie finds a Gelper near home, asks for a Gelp, meets the Gelper, closes the Gelp with a QR code, and both rate each other. This section is for developers: it shows how the modules fit together, who may do what, and what remains before the public launch.
 
 :::note Status
 
-Built and running in the test environment, not yet released. In production the marketplace is off: its routes answer 404 until the launch gate below is met. The admin modules and the complaints book work in production behind their permissions.
+In production. The marketplace code shipped with release 0.6.0 (2026-11-28). Since release 0.8.0 (2026-12-08) the marketplace mode is a switch in the admin console, and the team set it to `on` that day. Gelpy is in pre-launch and has no customers: sign-up is by invitation only, and the website is not promoted.
 
 :::
 
@@ -56,25 +56,27 @@ flowchart TD
 
 ## Marketplace mode
 
-The API reads `MARKETPLACE_MODE`, with three values. Any other value means `off`.
+Since release 0.8.0 (2026-12-08), the marketplace mode is a platform setting in the console's «Plataforma», next to sign-up, sign-in, and the assisted search. Before that release it was a startup variable of the API, and a change needed a deploy.
 
-| Value | Who reaches the marketplace |
-|-------|-----------------------------|
+| Position | Who reaches the marketplace |
+|----------|-----------------------------|
 | `off` | Nobody. Every user-facing marketplace route answers 404, and `/api/v1/me` carries `features.marketplace: false`, so the app shows a coming-soon screen |
-| `invited` | Only users with an active invitation. A revoked invitation closes access on the next request |
+| `invited` | Only users with an active invitation. The public routes without a session work |
 | `on` | Every signed-in user |
 
-- The test environment runs `on`. Production runs `off` until the launch gate is met; then the owner approves `invited` in writing.
+- The API reads the mode from the database on every request, with no cache. If it cannot read it, the mode is `off`.
+- `GET /api/v1/admin/platform-settings` returns it, and `PUT /api/v1/admin/platform-settings/marketplace` changes it. Each change writes an audit row, `platform.marketplace_mode_changed`, with the team member who made it.
+- Production has been `on` since 2026-12-08. A change takes effect on the next request, with no deploy.
 - The app reads `GET /api/v1/me` once at start, so Inicio knows the marketplace state before it draws.
 - Public routes without a session (the root categories, the Gelper list, and a profile by alias) show no contact and are rate-limited. They work while the mode is not `off`. A Lite profile asks the visitor to sign in. Cards show «Pro» or «Lite» badges, and the badge does not change the order.
 
-## The launch gate
+## Before the public launch
 
-No user enters the marketplace before all three hold:
+Gelpy is in pre-launch: sign-up is by invitation only, and the website is not promoted. Before the public launch, Gelpy completes these conditions:
 
-1. A lawyer has approved the privacy policy, the terms, the cookies page, and the complaints book in writing.
+1. A lawyer approves the privacy policy, the terms, the cookies page, and the complaints book in writing. Until then the legal pages carry the notice «Borrador en revisión».
 2. The data banks are registered with the data-protection authority, and the privacy policy shows the registration code.
-3. The complaints book answers in production.
+3. The complaints book answers in production. This one is met: it has answered since 2026-11-15.
 
 ## Permissions
 
@@ -84,20 +86,26 @@ Each console module needs its permission, and answers 403 without it.
 |------|-------------|
 | Complaints book | `claims:read`, `claims:respond`, `claims:export` |
 | Catalog | `categories:read`, `categories:create`, `categories:update`, `categories:delete` |
-| Platform settings, including the assisted search | `platform:manage` |
+| Platform settings, including the assisted search and the marketplace mode | `platform:manage` |
 | Ratings review | `ratings:read`, `ratings:read_comments`, `ratings:moderate` |
-| Measurement and access invitations | `pilot:read`, `pilot:invite`, `pilot:update` |
+| Measurement | `pilot:read` |
 | Sign-up invitations and plans | `signup_invites:*`, `plans:assign` |
+| Account deletion requested by email | `app_users:request_deletion` |
 
 The console menu is grouped in five themes.
 
-## Other changes in test
+## Legal texts and the web session
 
-- **Legal texts.** Each acceptance and consent can carry the SHA-256 hash of the text shown, in its language. A mismatch answers 409 `LEGAL_TEXT_OUTDATED`, and nothing is written. The app does not send the hashes yet.
+- **Legal texts.** Each acceptance and consent carries the SHA-256 hash of the text shown, in its language, and the app sends it. A mismatch answers 409 `LEGAL_TEXT_OUTDATED`, and nothing is written.
 - **Web session.** The app on the web keeps its session across reloads with a secure cookie, for 30 days without use. The console still asks to sign in on a reload.
+
+## Not there yet
+
+- Revoking a person's marketplace access from the console.
+- The website still shows the marketplace as coming soon.
 
 ## Related pages
 
-- [Marketplace (in test)](../product/marketplace-pilot.md)
+- [Marketplace](../product/marketplace-pilot.md)
 - [Admin console](../product/console.md)
 - [Architecture overview](../architecture/overview.md)

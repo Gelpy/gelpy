@@ -10,7 +10,7 @@ Explorar es donde un cliente encuentra Gelpers, y el perfil público es lo que e
 
 :::note Estado
 
-Construido y funcionando en el entorno de test, aún no lanzado. En producción el marketplace está apagado. La revisión de las fotos de trabajos en la consola funciona en producción detrás de su permiso.
+En producción. El código del marketplace salió con la versión 0.6.0 (2026-11-28), y el marketplace está abierto desde el 2026-12-08, cuando el equipo puso el modo del marketplace en `on`. Gelpy está en prelanzamiento: el registro es solo por invitación. La revisión de las fotos de trabajos funciona en la consola detrás de su permiso.
 
 :::
 

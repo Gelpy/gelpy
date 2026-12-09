@@ -10,7 +10,7 @@ El equipo lee cómo se usa el marketplace, solo en conteos. Un Gelper ve cómo l
 
 :::note Estado
 
-Los módulos de la consola funcionan en producción detrás de sus permisos. El marketplace que produce los conteos está construido y funciona en el entorno de test, aún no lanzado.
+En producción. El código del marketplace salió con la versión 0.6.0 (2026-11-28), y el marketplace está abierto desde el 2026-12-08, cuando el equipo puso el modo del marketplace en `on`. Gelpy está en prelanzamiento: el registro es solo por invitación. Los módulos de la consola funcionan detrás de sus permisos.
 
 :::
 

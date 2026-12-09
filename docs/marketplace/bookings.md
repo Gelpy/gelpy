@@ -10,7 +10,7 @@ A client asks a Gelper for help with «Solicitar Gelp». The request stays pendi
 
 :::note Status
 
-Built and running in the test environment, not yet released. In production the marketplace is off.
+In production. The marketplace code shipped with release 0.6.0 (2026-11-28), and the marketplace has been reachable since 2026-12-08, when the team set the marketplace mode to `on`. Gelpy is in pre-launch: sign-up is by invitation only.
 
 :::
 
@@ -23,7 +23,7 @@ Built and running in the test environment, not yet released. In production the m
 
 - A normal Gelp needs 2 hours of notice. An emergency, a start within 2 hours, is built but off; it is turned on trade by trade.
 - «Mis Gelps» has tabs for active and past Gelps. The past tab filters by status, district, and month.
-- A pending Gelp whose start has passed shows as expired. A duplicate pending Gelp returns the existing one.
+- A pending Gelp whose start has passed shows as expired. The same request sent again returns the existing pending Gelp; a different request while one is pending answers 409 `BOOKING_ALREADY_PENDING`.
 - For each event (requested, urgent, confirmed, rejected, or cancelled by either side), both parties get a push, an email, and a notice in the bell.
 
 ## States
@@ -35,7 +35,8 @@ stateDiagram-v2
   [*] --> pending: Solicitar Gelp
   pending --> confirmed: The Gelper confirms
   pending --> rejected: The Gelper rejects
-  pending --> cancelled: Either side cancels
+  pending --> cancelled: The client cancels
+  confirmed --> cancelled: Either side cancels
   confirmed --> closed: QR closing
   rejected --> [*]
   cancelled --> [*]

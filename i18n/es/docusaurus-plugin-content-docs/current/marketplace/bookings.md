@@ -10,7 +10,7 @@ Un cliente le pide ayuda a un Gelper con «Solicitar Gelp». La solicitud queda 
 
 :::note Estado
 
-Construido y funcionando en el entorno de test, aún no lanzado. En producción el marketplace está apagado.
+En producción. El código del marketplace salió con la versión 0.6.0 (2026-11-28), y el marketplace está abierto desde el 2026-12-08, cuando el equipo puso el modo del marketplace en `on`. Gelpy está en prelanzamiento: el registro es solo por invitación.
 
 :::
 
@@ -23,7 +23,7 @@ Construido y funcionando en el entorno de test, aún no lanzado. En producción 
 
 - Un Gelp normal necesita 2 horas de anticipación. Una emergencia, un inicio dentro de 2 horas, está construida pero apagada; se enciende oficio por oficio.
 - «Mis Gelps» tiene pestañas de Gelps activos y pasados. La pestaña de pasados filtra por estado, distrito y mes.
-- Un Gelp pendiente cuyo inicio ya pasó se muestra como vencido. Un Gelp pendiente duplicado devuelve el existente.
+- Un Gelp pendiente cuyo inicio ya pasó se muestra como vencido. La misma solicitud enviada otra vez devuelve el Gelp pendiente existente; una solicitud distinta mientras hay una pendiente responde 409 `BOOKING_ALREADY_PENDING`.
 - Por cada evento (solicitado, urgente, confirmado, rechazado o cancelado por cualquiera de las partes), las dos partes reciben un push, un correo y un aviso en la campana.
 
 ## Estados
@@ -35,7 +35,8 @@ stateDiagram-v2
   [*] --> pending: Solicitar Gelp
   pending --> confirmed: El Gelper confirma
   pending --> rejected: El Gelper rechaza
-  pending --> cancelled: Una parte cancela
+  pending --> cancelled: El cliente cancela
+  confirmed --> cancelled: Una parte cancela
   confirmed --> closed: Cierre con QR
   rejected --> [*]
   cancelled --> [*]

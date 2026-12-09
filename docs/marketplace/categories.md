@@ -10,7 +10,7 @@ Trades are rows in the database, in three levels: root, trade, and service. The 
 
 :::note Status
 
-The catalog works in the admin console in production, behind its permissions. What clients see is built and running in the test environment, not yet released.
+In production. The marketplace code shipped with release 0.6.0 (2026-11-28), and the marketplace has been reachable since 2026-12-08, when the team set the marketplace mode to `on`. Gelpy is in pre-launch: sign-up is by invitation only. The catalog works in the admin console behind its permissions.
 
 :::
 

@@ -10,7 +10,7 @@ The team reads how the marketplace is used, in counts only. A Gelper sees how cl
 
 :::note Status
 
-The console modules work in production behind their permissions. The marketplace that produces the counts is built and running in the test environment, not yet released.
+In production. The marketplace code shipped with release 0.6.0 (2026-11-28), and the marketplace has been reachable since 2026-12-08, when the team set the marketplace mode to `on`. Gelpy is in pre-launch: sign-up is by invitation only. The console modules work behind their permissions.
 
 :::
 
