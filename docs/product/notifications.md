@@ -6,11 +6,11 @@ description: The push notifications, emails, and SMS that Gelpy sends, and how p
 
 # Notifications
 
-Gelpy tells people things in three ways: a push notification in the Android app, an email, and an SMS code. The technical side of push is in [Push notifications](../architecture/push.md).
+Gelpy tells people things in four ways: a push notification in the Android app, a notice in the app's bell, an email, and an SMS code. The technical side of push is in [Push notifications](../architecture/push.md).
 
 :::note Status
 
-Push is in production since 2026-11-08: in the production Android build and in the admin console. The sign-up invitation email and the complaints book emails are in production since 2026-11-15. The planned changes are at the end of this page.
+Push is in production since 2026-11-08: in the Android app and in the admin console. The sign-up invitation email and the complaints book emails are in production since 2026-11-15. The notices about Gelps (push, email, and the bell) shipped with the marketplace in release 0.6.0 (2026-11-28). The planned changes are at the end of this page.
 
 :::
 
@@ -18,7 +18,7 @@ Push is in production since 2026-11-08: in the production Android build and in t
 
 | Action | Gelpie or Gelper | Team |
 |--------|------------------|------|
-| Turn "Novedades de Gelpy" on or off | Yes, on Android | — |
+| Turn "Novedades de Gelpy" or the Gelp notices on or off | Yes, on Android | — |
 | Receive a push | With the type on, on an Android device signed in to Gelpy | — |
 | Receive account emails | Yes | — |
 | Preview and send a push from the console | — | Yes |
@@ -26,8 +26,10 @@ Push is in production since 2026-11-08: in the production Android build and in t
 
 ## Push in the app
 
-- Today there is one type of push: "Novedades de Gelpy", news about Gelpy. It is promotional, so it is opt-in and starts off.
-- Its switch is in Perfil, under Notificaciones.
+- There are two types of push:
+  - "Novedades de Gelpy", news about Gelpy. It is promotional, so it is opt-in and starts off.
+  - Notices about Gelps (`booking.updates`): a Gelp requested, confirmed, rejected, or cancelled. They are transactional, so they start on, and the person can turn them off. Their text never carries an address, a phone, an email, or the note of the Gelp.
+- The switches are in Perfil, under Notificaciones.
 - Android asks for the notifications permission when it is needed: on the onboarding step of Android 13 or newer, and when the person turns the switch on.
 - Push works in the Android app only. The web version of the app has no notifications row. Push in the browser and on iOS are out of scope.
 - "Cerrar sesión" also stops push to that device.
@@ -54,10 +56,15 @@ sequenceDiagram
 - A console send is always a push, never an email.
 - The history shows each send. Delivery statuses move from sent to delivered or failed when the history is read or when the team presses "Actualizar estados" (update statuses).
 
+## The bell
+
+The app's bell keeps the notices about the person's Gelps, with a count of the unread ones. The notices hold no free text or personal data. See [Bookings](../marketplace/bookings.md).
+
 ## Emails and SMS
 
-- **Account emails**, never marketing: the confirmation link, the notice to the owner of an email that already has an account (only while sign-up is open), and the sign-up invitation. They follow the Gelpy brand, and a token in a link never reaches a server log.
+- **Account emails**, never marketing: the confirmation link, the notice to the owner of an email that already has an account (only while sign-up is open), the sign-up invitation, password recovery, and the account-deletion acknowledgement and record. They follow the Gelpy brand, and a token in a link never reaches a server log.
 - **Complaints book emails:** the copy of a claim, and the team's answer. See [Complaints book](./complaints-book.md).
+- **Gelp emails:** each Gelp event, with the approved text, the day, and a button to the app, with no personal data or id in the link.
 - **SMS:** only the code that verifies a phone.
 
 ## What the person sees when something fails
@@ -71,7 +78,7 @@ sequenceDiagram
 ## Planned
 
 - A send repeated by mistake goes out only once.
-- Notices about bookings, a second push type that is on by default and can be turned off, for the marketplace pilot.
+- Push in the receiver's language.
 
 ## Related pages
 

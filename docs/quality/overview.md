@@ -90,6 +90,7 @@ Scanner versions are pinned by checksum.
 
 - Coverage is reported in the evidence of each pull request: the head commit, the result of each step, the test count, and the coverage of lines, branches, and functions.
 - SonarCloud judges the new code of each pull request. It does not hold the coverage.
+- Since 2026-11-19, SonarCloud is paused in every repository, by the owner's decision. The rest of the gates still run.
 
 ## What a person verifies
 

@@ -90,6 +90,7 @@ Las versiones de los escáneres están fijadas por checksum.
 
 - La cobertura se reporta en la evidencia de cada pull request: el commit de cabeza, el resultado de cada paso, el número de pruebas y la cobertura de líneas, ramas y funciones.
 - SonarCloud juzga el código nuevo de cada pull request. No guarda la cobertura.
+- Desde el 2026-11-19, SonarCloud está en pausa en todos los repositorios, por decisión del dueño. El resto de los controles sigue corriendo.
 
 ## Lo que verifica una persona
 

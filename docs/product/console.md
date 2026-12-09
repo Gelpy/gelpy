@@ -10,7 +10,7 @@ The admin console is where the Gelpy team runs the platform. It is a web app for
 
 :::note Status
 
-In production since 2026-11-07, with the Push module since 2026-11-08 and the other modules since 2026-11-15. The planned modules are at the end of this page.
+In production since 2026-11-07. Console 0.9.0 is in production since 2026-12-09. The marketplace modules arrived with release 0.6.0 (2026-11-28), the request of an account deletion by email with 0.7.0 (2026-12-08), the marketplace switch with 0.8.0 (2026-12-08), and the admitted accounts of the assistant connector with 0.9.0. The planned items are at the end of this page.
 
 :::
 
@@ -33,24 +33,31 @@ flowchart TD
 
 ## What it does today
 
-| Module | What it does |
-|--------|--------------|
-| Push: Enviar | Writes a push, shows how many people and devices it reaches, and sends it after a confirmation. See [Notifications](./notifications.md) |
-| Push: Historial | Lists each send with its sender, audience, and delivery counts, and refreshes the statuses on demand |
-| Acceso | The Super admin decides who on the team enters the console, builds roles from permissions, and gives them to team members. Only the Super admin sees this module |
-| Usuarios del app | Finds an app account by its exact email, and deactivates or activates it with a reason after a confirmation. See [Accounts and profile](./accounts.md) |
-| Invitaciones de registro | Invites a person to create an app account while sign-up is closed, and resends or revokes an invitation |
-| Configuración de la plataforma | Opens or closes sign-up, pauses the app's sign-in for maintenance, and turns the assisted search on or off. Only the Super admin changes these settings |
-| Libro de Reclamaciones | Reads, answers, exports, and prints each claim, and resends an answer email that could not be sent. See [Complaints book](./complaints-book.md) |
-| Categorías, Funciones, Idiomas de la app | The catalog that the marketplace pilot will use: the trades and services, the details of the work, and the languages |
-| Proveedores | The register of the outside services that Gelpy pays for or uses |
+The menu has five groups: Inicio; Marketplace; Personas; Atención; and Administración.
+
+| Group | Module | What it does |
+|-------|--------|--------------|
+| Marketplace | Calificaciones | Reviews the ratings in both directions: publishes or withholds a comment, leaves a rating out of an average, deletes a comment and keeps its stars, and shows a rating's photos. See [Rating](../marketplace/rating.md) |
+| Marketplace | Fotos de trabajos | Reviews the Gelpers' work photos and their titles, reported photos first, and removes one. See [Directory and photos](../marketplace/directory-photos.md) |
+| Marketplace | Categorías, Funciones | The catalog: the trades and services, the details of the work, and which trades admit emergencies. See [Categories](../marketplace/categories.md) |
+| Marketplace | Panel del marketplace | The measurement of the marketplace, as counts only. See [Measurement](../marketplace/measurement.md) |
+| Marketplace | Proveedores | The register of the outside services that Gelpy pays for or uses |
+| Personas | Usuarios del app | Finds an app account by its exact email, shows its plan, and deactivates or activates it with a reason after a confirmation. «Pedir borrado» records an account deletion asked by email. See [Accounts and profile](./accounts.md) and [Account deletion](../marketplace/account-deletion.md) |
+| Personas | Invitaciones | Invites a person to create an app account while sign-up is closed, with a plan, and resends or revokes an invitation. See [Invitations and plans](../marketplace/invitations.md) |
+| Atención | Libro de Reclamaciones | Reads, answers, exports, and prints each claim, resends an answer email that could not be sent, and registers a claim that arrived by email. See [Complaints book](./complaints-book.md) |
+| Atención | Push: Enviar, Historial | Writes and sends a push after a confirmation, and lists each send with its delivery counts. See [Notifications](./notifications.md) |
+| Administración | Acceso | The Super admin decides who on the team enters the console, builds roles from permissions, and gives them to team members. Only the Super admin sees this module |
+| Administración | Plataforma | Opens or closes sign-up, pauses the app's sign-in for maintenance, turns the assisted search on or off, and sets the marketplace mode (`off`, `invited`, `on`). See [Marketplace overview](../marketplace/overview.md) |
+| Administración | Idiomas de la app | The languages of the app |
+| Administración | Asistentes › Cuentas admitidas | The list of accounts allowed to connect an assistant, with who added each and when. The list is empty, and its permission, `assistants:admit`, is held by no role. See [Assistant connector](../security/assistant-connector.md) |
 
 Each person sees only the modules and the actions that their roles allow; a module without the permission says so. Each send and each change records who made it, and no log or audit record holds an email.
 
 ## Planned
 
-- **Pilot invitations**, for the people invited to the marketplace pilot. See [Marketplace pilot](./marketplace-pilot.md).
-- **Registering a claim that arrives by email** in the complaints book.
+- **Automatic review of rating comments by AI**, with the team's review as the fallback. It is being built. See [Rating](../marketplace/rating.md).
+- **Revoking a person's marketplace access.**
+- **Headquarters:** the office view of the agent team runs only in the test console. The production console does not read it. See [Headquarters](../framework/headquarters.md).
 
 ## Related pages
 

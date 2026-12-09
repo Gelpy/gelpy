@@ -10,7 +10,7 @@ Una persona crea una cuenta de Gelpy e inicia sesión en la app, en Android y en
 
 :::note Estado
 
-En producción en la web desde el 2026-11-07, y en el build de producción de Android desde el 2026-11-08. Desde el 2026-11-15, el registro es solo por invitación, y el equipo puede pausar el inicio de sesión de la app y desactivar cuentas. Las pantallas nuevas de la app de ese día están en la web, y llegan a Android con su próximo build. Los cambios previstos están al final de esta página.
+En producción en la web desde el 2026-11-07, y en Android desde el 2026-11-08; la app de Android está en la pista de prueba interna de Google Play desde el 2026-12-07. Desde el 2026-11-15, el registro es solo por invitación, y el equipo puede pausar el inicio de sesión de la app y desactivar cuentas. La recuperación de contraseña salió con la versión 0.6.0 (2026-11-28), y la eliminación de la cuenta con la versión 0.7.0 (2026-12-07). Los cambios previstos están al final de esta página.
 
 :::
 
@@ -25,6 +25,8 @@ En producción en la web desde el 2026-11-07, y en el build de producción de An
 | Agregar y verificar un teléfono | Sí |
 | Vincular Google a la cuenta | Sí, en la web |
 | Encender el desbloqueo con la huella o el rostro | Sí, en Android |
+| Recuperar una contraseña olvidada | Sí |
+| Eliminar la cuenta | Sí |
 | Cerrar sesión | Sí |
 
 ## Crear una cuenta
@@ -57,10 +59,12 @@ flowchart TD
 - Con correo y contraseña, o con Google, en la web y en Android.
 - Con una passkey en la web: "Usar una passkey" en la pantalla de inicio de sesión.
 - Una contraseña incorrecta y un correo desconocido reciben la misma respuesta. Tras varios intentos fallidos, la app pide esperar antes de volver a intentar.
-- En Android, la sesión sobrevive al cerrar la app. En la web vive solo en la página abierta, así que al recargar se pide iniciar sesión otra vez.
+- En Android, la sesión sobrevive al cerrar la app. En la web sobrevive a una recarga con una cookie segura, por 30 días sin uso.
+- **Recuperar la contraseña.** "¿Olvidaste tu contraseña?" envía un link por correo para elegir una contraseña nueva.
 - "Cerrar sesión" en Perfil termina la sesión en el dispositivo y en el servidor.
 - **Pausa de mantenimiento.** El equipo puede pausar el inicio de sesión de la app por mantenimiento. La app en la web muestra entonces "Estamos haciendo mantenimiento" con "Reintentar". Una persona que ya inició sesión la conserva, y la app vuelve a donde estaba cuando termina la pausa.
-- **Desactivación.** El equipo puede desactivar una cuenta con un motivo. Se cierran todas las sesiones de la cuenta, los datos se conservan y la persona no puede iniciar sesión. La app en la web dice "Tu cuenta está desactivada", con la dirección de soporte. La desactivación no es una eliminación.
+- **Desactivación.** El equipo puede desactivar una cuenta con un motivo. Se cierran todas las sesiones de la cuenta, los datos se conservan y la persona no puede iniciar sesión. La app dice "Tu cuenta está desactivada", con la dirección de soporte. La desactivación no es una eliminación.
+- **Eliminación.** «Borrar mi cuenta» en Perfil bloquea la cuenta al instante y da 7 días para cancelar; luego Gelpy la borra. Ver [Eliminación de cuenta](../marketplace/account-deletion.md).
 
 ## Teléfono
 
@@ -93,10 +97,9 @@ Perfil muestra la cuenta: la foto de Google cuando la hay, el nombre, el correo 
 
 ## Previsto
 
-- En Android, las pantallas del 2026-11-15: la pantalla de mantenimiento, la cuenta desactivada, aceptar una nueva versión de los textos legales y vincular Google, con el próximo build de Android.
 - Agregar el otro tipo de cuenta desde Perfil.
-- Recuperar la contraseña y la eliminación de la cuenta.
-- Passkeys en Android: la app las ofrece, pero están pendientes de verificación en un teléfono.
+- Passkeys en Android: la app las ofrece, pero todavía no funcionan en el build de Google Play.
+- «Asistentes conectados» en Perfil, para ver y desconectar los asistentes conectados a la cuenta, con el [conector de asistentes](../security/assistant-connector.md). Ninguna cuenta puede conectar uno todavía.
 
 ## Páginas relacionadas
 

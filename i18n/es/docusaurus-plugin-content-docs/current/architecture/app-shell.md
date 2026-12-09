@@ -10,7 +10,7 @@ La base de la app (el app shell) es el punto de partida de la app de Gelpy. Reú
 
 :::note Estado
 
-La base de la app corre en producción en la web desde la versión 0.2.0 de la app (2026-11-03). En Android está en el build de producción de Android desde el 2026-11-08. Ese build se instala como APK; la app no está en Google Play.
+La base de la app corre en producción en la web desde la versión 0.2.0 de la app (2026-11-03). En Android está en producción desde el 2026-11-08, y la app está en la pista de prueba interna de Google Play desde el 2026-12-07 (paquete `app.gelpy.android`). La app 0.8.0 está en producción desde el 2026-12-09, sobre Expo SDK 58.
 
 :::
 
@@ -18,12 +18,17 @@ La misma app corre en Android y en el navegador.
 
 ## Navegación
 
-La app tiene tres pestañas principales, en este orden:
+Las pestañas principales dependen de cómo usa Gelpy la persona. Una persona que es Gelpie y Gelper cambia entre los dos modos con un selector.
+
+| Modo | Pestañas, en orden |
+|------|--------------------|
+| Gelpie | Inicio, Explorar, Mis Gelps, Perfil |
+| Gelper | Inicio, Mis Gelps, Estadísticas, Perfil |
+
+Mientras el modo del marketplace está en `off`, Inicio muestra una vista de "próximamente" en lugar del marketplace. Ver [Visión general del marketplace](../marketplace/overview.md).
 
 | Pestaña | Hoy |
 |---------|-----|
-| Inicio | La pantalla de partida. Muestra una vista de "próximamente". |
-| Tareas | Muestra una vista de "próximamente". |
 | Perfil | Cuenta (foto o silueta, nombre, correo, una fila de teléfono y Passkeys), los ajustes de idioma y de tema, Preferencias › Notificaciones en Android, y un pie con las versiones de la app y de la API. |
 
 En Android y en los teléfonos, las pestañas quedan en la parte inferior de la pantalla. En la web, las tablets (de 768 a 1023 px) usan un riel lateral de 88 px, y las computadoras (desde 1024 px) una barra lateral de 240 px. En la web, cada pestaña tiene su propia dirección, así que los enlaces y el botón Atrás del navegador funcionan.

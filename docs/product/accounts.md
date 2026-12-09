@@ -10,7 +10,7 @@ A person creates a Gelpy account and signs in to the app, on Android and on the 
 
 :::note Status
 
-In production on the web since 2026-11-07, and in the production Android build since 2026-11-08. Since 2026-11-15, sign-up is by invitation only, and the team can pause the app's sign-in and deactivate accounts. The app's new screens of that day are on the web, and reach Android with its next build. The planned changes are at the end of this page.
+In production on the web since 2026-11-07, and on Android since 2026-11-08; the Android app is on Google Play's internal testing track since 2026-12-07. Since 2026-11-15, sign-up is by invitation only, and the team can pause the app's sign-in and deactivate accounts. Password recovery shipped with release 0.6.0 (2026-11-28), and account deletion with release 0.7.0 (2026-12-07). The planned changes are at the end of this page.
 
 :::
 
@@ -25,6 +25,8 @@ In production on the web since 2026-11-07, and in the production Android build s
 | Add and verify a phone | Yes |
 | Link Google to the account | Yes, on the web |
 | Turn on unlock with a fingerprint or the face | Yes, on Android |
+| Recover a forgotten password | Yes |
+| Delete the account | Yes |
 | Sign out | Yes |
 
 ## Creating an account
@@ -57,10 +59,12 @@ flowchart TD
 - With email and password, or with Google, on the web and on Android.
 - With a passkey on the web: "Usar una passkey" on the sign-in screen.
 - A wrong password and an unknown email get the same answer. After several failed attempts, the app asks the person to wait before trying again.
-- On Android, the session survives closing the app. On the web, it lives only in the open page, so a reload asks to sign in again.
+- On Android, the session survives closing the app. On the web, it survives a reload with a secure cookie, for 30 days without use.
+- **Password recovery.** "¿Olvidaste tu contraseña?" sends a link by email to choose a new password.
 - "Cerrar sesión" in Perfil ends the session on the device and on the server.
 - **Maintenance pause.** The team can pause the app's sign-in for maintenance. The app on the web then shows "Estamos haciendo mantenimiento" with "Reintentar". A person who is already signed in keeps the session, and the app goes back to where it was when the pause ends.
-- **Deactivation.** The team can deactivate an account with a reason. Every session of the account closes, the data is kept, and the person cannot sign in. The app on the web says "Tu cuenta está desactivada", with the support address. Deactivation is not a deletion.
+- **Deactivation.** The team can deactivate an account with a reason. Every session of the account closes, the data is kept, and the person cannot sign in. The app says "Tu cuenta está desactivada", with the support address. Deactivation is not a deletion.
+- **Deletion.** «Borrar mi cuenta» in Perfil locks the account at once and gives 7 days to cancel; then Gelpy removes it. See [Account deletion](../marketplace/account-deletion.md).
 
 ## Phone
 
@@ -93,10 +97,9 @@ Perfil shows the account: the photo from Google when there is one, the name, the
 
 ## Planned
 
-- On Android, the screens of 2026-11-15: the maintenance screen, the deactivated account, accepting a new version of the legal texts, and linking Google, with the next Android build.
 - Adding the other account type from Perfil.
-- Password recovery and account deletion.
-- Passkeys on Android: the app offers them, but they are pending verification on a phone.
+- Passkeys on Android: the app offers them, but they do not work yet in the Google Play build.
+- «Asistentes conectados» in Perfil, to see and disconnect the assistants connected to the account, with the [assistant connector](../security/assistant-connector.md). No account can connect one yet.
 
 ## Related pages
 

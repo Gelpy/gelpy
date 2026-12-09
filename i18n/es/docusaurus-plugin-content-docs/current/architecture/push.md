@@ -25,7 +25,7 @@ Las notificaciones push están en producción desde el 2026-11-08: en la API, en
 | Un envío idéntico repetido dentro de 10 minutos devuelve el envío guardado | Previsto |
 | Borrar el token guardado al revocar un dispositivo | Previsto |
 | Roles y permisos de la consola | Producción desde el 2026-11-15 |
-| Un tipo transaccional para el piloto del marketplace | Previsto |
+| Un tipo transaccional para los avisos de Gelps, `booking.updates` | Producción desde la versión 0.6.0 (2026-11-28) |
 | Las cuentas desactivadas salen de las audiencias | Previsto |
 
 ## Tipo de notificación y activación

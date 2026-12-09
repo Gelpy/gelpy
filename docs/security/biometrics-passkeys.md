@@ -10,7 +10,7 @@ This page describes two ways to sign in to Gelpy without typing a password: fing
 
 :::note Status
 
-Passkeys are available on the web since 2026-11-07. Fingerprint unlock is in the production Android build since 2026-11-08; that build is installed as an APK, and the app is not on Google Play. Passkeys on Android are pending verification on a phone, and the stronger session binding below is planned.
+Passkeys are available on the web since 2026-11-07. Fingerprint unlock is in the production Android app since 2026-11-08; the app is on Google Play's internal testing track since 2026-12-07. Passkeys on Android do not work yet in the Google Play build: the API still has to accept that app, and the stronger session binding below is planned.
 
 :::
 
