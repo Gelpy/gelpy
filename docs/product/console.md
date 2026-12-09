@@ -10,7 +10,7 @@ The admin console is where the Gelpy team runs the platform. It is a web app for
 
 :::note Status
 
-In production since 2026-11-07. Console 0.9.0 is in production since 2026-12-09. The marketplace modules arrived with release 0.6.0 (2026-11-28), the request of an account deletion by email with 0.7.0 (2026-12-08), the marketplace switch with 0.8.0 (2026-12-08), and the admitted accounts of the assistant connector with 0.9.0. The planned items are at the end of this page.
+In production since 2026-11-07. Console 0.9.1 is in production since 2026-12-09. The marketplace modules arrived with release 0.6.0 (2026-11-28), the request of an account deletion by email with 0.7.0 (2026-12-08), the marketplace switch with 0.8.0 (2026-12-08), and «Asistentes › Cuentas admitidas» with 0.9.1 (2026-12-09). The planned items are at the end of this page.
 
 :::
 
@@ -55,7 +55,7 @@ Each person sees only the modules and the actions that their roles allow; a modu
 
 ## Planned
 
-- **Automatic review of rating comments by AI**, with the team's review as the fallback. It is being built. See [Rating](../marketplace/rating.md).
+- **Automatic review of rating comments by AI**, with the team's review as the fallback, and its switch in «Plataforma». It is in progress. See [Comment review](../marketplace/comment-review.md).
 - **Revoking a person's marketplace access.**
 - **Headquarters:** the office view of the agent team runs only in the test console. The production console does not read it. See [Headquarters](../framework/headquarters.md).
 

@@ -32,7 +32,7 @@ State on 2026-12-09, after release 0.9.0. Only what runs in production is descri
 | The Gelpy app on the web | Gelpies and Gelpers | Since 2026-11-03; app 0.8.0 since 2026-12-09 |
 | The Gelpy app on Android | Gelpies and Gelpers | On Google Play's internal testing track since 2026-12-07 (build 0.7.0, package `app.gelpy.android`), for the team's own accounts. It is not public on Google Play. App changes reach it as over-the-air updates for its native build; changes that need a new native build wait for the next one |
 | The website | Anyone | Since 2026-11-08; website 0.10.0 since 2026-12-09, with the legal texts dated 2026-12-08 |
-| The admin console | The Gelpy team | Since 2026-11-07; console 0.9.0 since 2026-12-09. See [Admin console](./console.md) |
+| The admin console | The Gelpy team | Since 2026-11-07; console 0.9.1 since 2026-12-09. See [Admin console](./console.md) |
 
 ## What works in production today
 

@@ -10,7 +10,7 @@ La consola de administración es donde el equipo de Gelpy opera la plataforma. E
 
 :::note Estado
 
-En producción desde el 2026-11-07. La consola 0.9.0 está en producción desde el 2026-12-09. Los módulos del marketplace llegaron con la versión 0.6.0 (2026-11-28), el pedido por correo de una eliminación de cuenta con la 0.7.0 (2026-12-08), el interruptor del marketplace con la 0.8.0 (2026-12-08), y las cuentas admitidas del conector de asistentes con la 0.9.0. Lo previsto está al final de esta página.
+En producción desde el 2026-11-07. La consola 0.9.1 está en producción desde el 2026-12-09. Los módulos del marketplace llegaron con la versión 0.6.0 (2026-11-28), el pedido por correo de una eliminación de cuenta con la 0.7.0 (2026-12-08), el interruptor del marketplace con la 0.8.0 (2026-12-08), y «Asistentes › Cuentas admitidas» con la 0.9.1 (2026-12-09). Lo previsto está al final de esta página.
 
 :::
 
@@ -55,7 +55,7 @@ Cada persona ve solo los módulos y las acciones que sus roles permiten; un mód
 
 ## Previsto
 
-- **Revisión automática de los comentarios de las calificaciones con IA**, con la revisión del equipo como respaldo. Se está construyendo. Ver [Calificación](../marketplace/rating.md).
+- **Revisión automática de los comentarios de las calificaciones con IA**, con la revisión del equipo como respaldo, y su interruptor en «Plataforma». Está en curso. Ver [Revisión de comentarios](../marketplace/comment-review.md).
 - **Revocar el acceso de una persona al marketplace.**
 - **Headquarters:** la vista de oficina del equipo de agentes corre solo en la consola de test. La consola de producción no la lee. Ver [Headquarters](../framework/headquarters.md).
 

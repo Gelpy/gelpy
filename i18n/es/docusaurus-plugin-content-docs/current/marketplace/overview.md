@@ -31,12 +31,14 @@ Las horas son hora de Lima, en formato de 12 horas con a. m. y p. m. Los textos 
 |--------|----------|--------|
 | Libro de Reclamaciones | Un reclamo o una queja sin cuenta, respondido en 15 días hábiles | [Libro de Reclamaciones](../product/complaints-book.md) |
 | Perfil del Gelper | Un asistente de tres pasos que arma el perfil público | [Perfil del Gelper](./gelper-profile.md) |
-| Categorías | El catálogo de oficios y servicios, y la búsqueda asistida | [Categorías](./categories.md) |
+| Categorías | El catálogo de oficios y servicios | [Categorías](./categories.md) |
+| Búsqueda asistida | Las palabras del cliente se convierten en un oficio, mediante un modelo de IA | [Búsqueda asistida](./assisted-search.md) |
 | Directorio y fotos | Explorar, el perfil público, las direcciones del cliente y las fotos de trabajos | [Directorio y fotos](./directory-photos.md) |
 | Reservas | «Solicitar Gelp», los estados de un Gelp y sus avisos | [Reservas](./bookings.md) |
 | Contacto | El teléfono y el correo, visibles solo en un Gelp confirmado | [Revelación del contacto](./contact.md) |
 | Cierre con QR | Un código de un solo uso que cierra el Gelp | [Cierre con QR](./qr-closing.md) |
 | Calificación | Estrellas y un comentario revisado de cada parte | [Calificación](./rating.md) |
+| Revisión de comentarios | Los estados de un comentario, y la revisión con IA con una persona como respaldo (en curso) | [Revisión de comentarios](./comment-review.md) |
 | Medición | Conteos de uso, nunca quién | [Medición](./measurement.md) |
 | Invitaciones | La invitación de registro con un plan, Lite o Pro | [Invitaciones y planes](./invitations.md) |
 | Eliminación de cuenta | La ventana de 7 días para cancelar, la purga y «Cuenta eliminada» | [Eliminación de cuenta](./account-deletion.md) |

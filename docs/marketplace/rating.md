@@ -10,7 +10,7 @@ After the closing, each party rates the other once: 1 to 5 stars, an optional co
 
 :::note Status
 
-In production. The marketplace code shipped with release 0.6.0 (2026-11-28), and the marketplace has been reachable since 2026-12-08, when the team set the marketplace mode to `on`. Gelpy is in pre-launch: sign-up is by invitation only. The automatic review of comments by AI is planned; see the end of this page.
+In production. The marketplace code shipped with release 0.6.0 (2026-11-28), and the marketplace has been reachable since 2026-12-08, when the team set the marketplace mode to `on`. Gelpy is in pre-launch: sign-up is by invitation only. The automatic review of comments by AI is in progress; see [Comment review](./comment-review.md).
 
 :::
 
@@ -50,9 +50,9 @@ The review needs `ratings:read`, `ratings:read_comments`, and `ratings:moderate`
 - Public replies to a comment.
 - Editing or deleting your own rating.
 
-## Planned: automatic review of comments
+## The AI review of comments
 
-Planned, not in production: the automatic review of rating comments by AI, with the team's human review as the fallback. It starts in an observed mode («observada»). Until it reaches production, the team reviews every comment as this page describes, and the rule stays the same: a comment is never withheld for being negative. This page will say when it is live.
+In progress: the automatic review of rating comments by AI, with a person as the fallback, its states, its switch, and the author's request. See [Comment review](./comment-review.md).
 
 ## Related pages
 

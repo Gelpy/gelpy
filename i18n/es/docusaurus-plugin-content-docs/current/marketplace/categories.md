@@ -59,12 +59,7 @@ sequenceDiagram
 
 ### Búsqueda asistida
 
-- La API envía el texto del cliente y el catálogo activo a Claude Haiku 5.5 de Anthropic. El texto tiene como máximo 200 caracteres, sin correos ni secuencias de 7 o más dígitos. No se envía ningún dato de la cuenta (ni nombre, ni correo, ni id) ni el distrito. El resto del texto va tal como lo escribió el cliente, así que un nombre escrito en la búsqueda llega al modelo.
-- El modelo debe responder un código de categoría activa o "sin coincidencia", y la API comprueba la respuesta contra el catálogo.
-- El texto nunca se guarda ni va a los logs.
-- Un registro propio guarda quién buscó, el distrito, la categoría sugerida, el resultado (coincidencia, sin coincidencia o error) y la hora.
-- Hay límites por cliente y por día.
-- Un interruptor en «Configuración de la plataforma» la enciende: `PUT /api/v1/admin/platform-settings/assist`, con el permiso `platform:manage`. Está apagada por defecto.
+Las palabras del cliente se convierten en un oficio del catálogo activo, mediante un modelo de IA. Un interruptor en «Configuración de la plataforma» la enciende: `PUT /api/v1/admin/platform-settings/assist`, con el permiso `platform:manage`. Está apagada por defecto. Ver [Búsqueda asistida](./assisted-search.md) para el flujo, los datos que se envían y los que no, los límites y los respaldos.
 
 ## Aún no está
 

@@ -10,7 +10,7 @@ Después del cierre, cada parte califica a la otra una vez: de 1 a 5 estrellas, 
 
 :::note Estado
 
-En producción. El código del marketplace salió con la versión 0.6.0 (2026-11-28), y el marketplace está abierto desde el 2026-12-08, cuando el equipo puso el modo del marketplace en `on`. Gelpy está en prelanzamiento: el registro es solo por invitación. La revisión automática de comentarios con IA está planificada; ver el final de esta página.
+En producción. El código del marketplace salió con la versión 0.6.0 (2026-11-28), y el marketplace está abierto desde el 2026-12-08, cuando el equipo puso el modo del marketplace en `on`. Gelpy está en prelanzamiento: el registro es solo por invitación. La revisión automática de comentarios con IA está en curso; ver [Revisión de comentarios](./comment-review.md).
 
 :::
 
@@ -50,9 +50,9 @@ La revisión necesita `ratings:read`, `ratings:read_comments` y `ratings:moderat
 - Las respuestas públicas a un comentario.
 - Editar o borrar tu propia calificación.
 
-## Planificado: revisión automática de comentarios
+## La revisión de comentarios con IA
 
-Planificado, no está en producción: la revisión automática de los comentarios de las calificaciones con IA, con la revisión humana del equipo como respaldo. Empieza en un modo observado («observada»). Hasta que llegue a producción, el equipo revisa cada comentario como describe esta página, y la regla sigue igual: un comentario nunca se retiene por ser negativo. Esta página dirá cuándo esté activa.
+En curso: la revisión automática de los comentarios de las calificaciones con IA, con una persona como respaldo, sus estados, su interruptor y el pedido del autor. Ver [Revisión de comentarios](./comment-review.md).
 
 ## Páginas relacionadas
 

@@ -10,7 +10,7 @@ The assistant connector lets a person connect an AI assistant of their choice to
 
 :::note Status
 
-Deployed to production with release 0.9.0 (2026-12-09), and closed. Only accounts on the list of admitted accounts can connect, and that list is empty, so no account can connect an assistant yet. Opening it to invited accounts is planned, and needs the owner's approval. This page does not announce it.
+In production since release 0.9.0 (2026-12-09), and closed; «Cuentas admitidas» reached the production console with console 0.9.1. Only accounts on the list of admitted accounts can connect, and that list is empty, so no account can connect an assistant yet. Opening it to invited accounts is planned, and needs the owner's approval. This page does not announce it.
 
 :::
 
@@ -75,6 +75,20 @@ sequenceDiagram
 | «Leer como Gelpie» (`gelpie:read`) | The Gelper directory and public profiles, their free times and published ratings, the person's own Gelps, favorites, and notices |
 | «Leer como Gelper» (`gelper:read`) | The Gelps the Gelper received, the agenda for the next 14 days, the availability, and the plan |
 | Either one | The catalog of categories, the person's own profile, and the notices |
+
+### The tools
+
+The connector Worker serves 15 tools, all marked read-only. An assistant sees only the tools of the permissions the person granted: 10 with «Leer como Gelpie», 8 with «Leer como Gelper», and all 15 with both.
+
+| Permission | Tools |
+|------------|-------|
+| «Leer como Gelpie» | `search_gelpers`, `get_gelper_profile`, `get_gelper_open_slots`, `list_gelper_reviews`, `list_my_gelps`, `get_my_gelp`, `list_my_favorites` |
+| «Leer como Gelper» | `list_received_gelps`, `get_received_gelp`, `get_my_agenda`, `get_my_availability`, `get_my_plan` |
+| Either one | `list_service_categories`, `get_my_profile`, `list_my_notices` |
+
+Each tool calls one declared read route of the API, tied to one permission.
+
+### What never leaves
 
 - **Only what the app already shows that role.** A Gelper-only account gets no directory, and no permission exists without its role.
 - **Never:** any action; the contact data of either party; addresses; photos; the person's own phone and email; passwords, passkeys, codes, or payments.

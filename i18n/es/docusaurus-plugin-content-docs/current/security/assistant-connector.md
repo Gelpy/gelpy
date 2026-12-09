@@ -10,7 +10,7 @@ El conector de asistentes permite que una persona conecte un asistente de IA de 
 
 :::note Estado
 
-Desplegado en producción con la versión 0.9.0 (2026-12-09), y cerrado. Solo pueden conectarse las cuentas de la lista de cuentas admitidas, y esa lista está vacía, así que ninguna cuenta puede conectar un asistente todavía. Abrirlo a cuentas invitadas está previsto, y necesita la aprobación del dueño. Esta página no lo anuncia.
+En producción desde la versión 0.9.0 (2026-12-09), y cerrado; «Cuentas admitidas» llegó a la consola de producción con la consola 0.9.1. Solo pueden conectarse las cuentas de la lista de cuentas admitidas, y esa lista está vacía, así que ninguna cuenta puede conectar un asistente todavía. Abrirlo a cuentas invitadas está previsto, y necesita la aprobación del dueño. Esta página no lo anuncia.
 
 :::
 
@@ -75,6 +75,20 @@ sequenceDiagram
 | «Leer como Gelpie» (`gelpie:read`) | El directorio de Gelpers y sus perfiles públicos, sus horarios libres y sus calificaciones publicadas, y los Gelps, favoritos y avisos de la propia persona |
 | «Leer como Gelper» (`gelper:read`) | Los Gelps que recibió el Gelper, la agenda de los próximos 14 días, la disponibilidad y el plan |
 | Cualquiera de los dos | El catálogo de categorías, el propio perfil de la persona y los avisos |
+
+### Las herramientas
+
+El Worker del conector sirve 15 herramientas, todas marcadas de solo lectura. Un asistente ve solo las herramientas de los permisos que la persona dio: 10 con «Leer como Gelpie», 8 con «Leer como Gelper» y las 15 con ambos.
+
+| Permiso | Herramientas |
+|---------|--------------|
+| «Leer como Gelpie» | `search_gelpers`, `get_gelper_profile`, `get_gelper_open_slots`, `list_gelper_reviews`, `list_my_gelps`, `get_my_gelp`, `list_my_favorites` |
+| «Leer como Gelper» | `list_received_gelps`, `get_received_gelp`, `get_my_agenda`, `get_my_availability`, `get_my_plan` |
+| Cualquiera de los dos | `list_service_categories`, `get_my_profile`, `list_my_notices` |
+
+Cada herramienta llama a una ruta de lectura declarada de la API, atada a un permiso.
+
+### Lo que nunca sale
 
 - **Solo lo que la app ya le muestra a ese rol.** Una cuenta solo Gelper no recibe el directorio, y ningún permiso existe sin su rol.
 - **Nunca:** ninguna acción; los datos de contacto de ninguna de las partes; direcciones; fotos; el teléfono y el correo de la propia persona; contraseñas, passkeys, códigos ni pagos.
