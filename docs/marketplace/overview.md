@@ -31,12 +31,14 @@ Times are Lima time, shown in 12 hours with a.m. and p.m. The app's visible text
 |--------|--------------|------|
 | Complaints book | A claim or a complaint without an account, answered within 15 business days | [Complaints book](../product/complaints-book.md) |
 | Gelper profile | A three-step wizard that builds the public profile | [Gelper profile](./gelper-profile.md) |
-| Categories | The catalog of trades and services, and the assisted search | [Categories](./categories.md) |
+| Categories | The catalog of trades and services | [Categories](./categories.md) |
+| Assisted search | The client's words become one trade, through an AI model | [Assisted search](./assisted-search.md) |
 | Directory and photos | Explorar, the public profile, client addresses, and work photos | [Directory and photos](./directory-photos.md) |
 | Bookings | «Solicitar Gelp», the states of a Gelp, and its notices | [Bookings](./bookings.md) |
 | Contact | The phone and email, shown only in a confirmed Gelp | [Contact reveal](./contact.md) |
 | QR closing | A one-use code that closes the Gelp | [QR closing](./qr-closing.md) |
 | Rating | Stars and a reviewed comment from each party | [Rating](./rating.md) |
+| Comment review | The states of a comment, and the AI review with a person as the fallback (in progress) | [Comment review](./comment-review.md) |
 | Measurement | Counts of use, never who | [Measurement](./measurement.md) |
 | Invitations | The sign-up invitation with a plan, Lite or Pro | [Invitations and plans](./invitations.md) |
 | Account deletion | The 7-day cancel window, the purge, and «Cuenta eliminada» | [Account deletion](./account-deletion.md) |
