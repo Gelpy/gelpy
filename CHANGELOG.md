@@ -36,6 +36,8 @@ The format is based on Keep a Changelog, and this project follows Semantic Versi
 
 ### Changed
 
+- Say that the AI review of rating comments sends the model only the text and the author's role, never the stars (Work Item 004-006).
+
 - Say that «Asistentes › Cuentas admitidas» reached the production console with console 0.9.1, not 0.9.0, and point the assisted search and the AI review of comments to their new pages (Work Item 004-006).
 
 - Bring the Product, Architecture, Security, and Quality pages up to production after release 0.9.0 (2026-12-09), in English and Spanish: the product overview (Android on Google Play's internal testing track, password recovery, account deletion, the marketplace, the notices about Gelps, the legal texts of 2026-12-08, and the planned items, among them the assistant connector, the AI review of comments, and Headquarters in the test console only); the admin console's modules by menu group, with «Asistentes › Cuentas admitidas»; accounts, notifications, and push; "Marketplace pilot (planned)" becomes "Marketplace" and keeps its URL; the complaints book's developer view from Gelpy/gelpy#47; the architecture overview (the connector Workers, private photo storage, Android, SonarCloud paused, ADR-0019, 0022, and 0023), the app shell's tabs per role, and the website's routes and legal pages.

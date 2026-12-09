@@ -77,7 +77,7 @@ La IA revisa solo el texto. Nunca cambia las estrellas ni el promedio, y las fot
 
 ### Qué recibe el modelo
 
-Solo el texto del comentario, hasta 280 caracteres, con sus estrellas y si lo escribió un Gelpie o un Gelper. Nunca un id, un nombre, la reserva ni un distrito. El modelo es un modelo de IA de Anthropic, al que se llega por el mismo relay que la [búsqueda asistida](./assisted-search.md). Su respuesta es una de un conjunto cerrado de salidas y nunca repite el texto.
+Solo el texto del comentario, hasta 280 caracteres, y si lo escribió un Gelpie o un Gelper. Nunca sus estrellas, un id, un nombre, la reserva ni un distrito. El modelo es un modelo de IA de Anthropic, al que se llega por el mismo relay que la [búsqueda asistida](./assisted-search.md). Su respuesta es una de un conjunto cerrado de salidas y nunca repite el texto.
 
 ### El interruptor
 
